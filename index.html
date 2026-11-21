@@ -184,6 +184,13 @@ body.pending header,body.pending main{display:none}
 .terms-check a{color:var(--red)}
 .terms-gate,.sub-gate{position:fixed;inset:0;background:rgba(246,238,221,.97);z-index:9999;align-items:center;justify-content:center;padding:20px;display:none}
 .terms-gate.show,.sub-gate.show{display:flex}
+.plan-pick{display:flex;gap:10px;margin:4px 0 14px}
+.plan-opt{flex:1;border:2px solid var(--khaki);border-radius:8px;padding:10px 8px;text-align:center;cursor:pointer;font-size:13px;line-height:1.35;color:var(--ink)}
+.plan-opt input{position:absolute;opacity:0;pointer-events:none}
+.plan-opt b{display:block;font-size:16px}
+.plan-opt small{display:block;color:var(--khaki)}
+.plan-opt.on{border-color:var(--red);background:rgba(178,58,46,.08)}
+.plan-opt:focus-within{outline:2px solid var(--red);outline-offset:2px}
 .gate-box{max-width:420px;width:100%;border:3px solid var(--ink);background:#FBF4E2;box-shadow:8px 8px 0 var(--ink);padding:30px 28px}
 .gate-box h1{font-family:'Alfa Slab One',serif;font-size:22px;text-transform:uppercase;line-height:1.05;margin-bottom:14px}
 .gate-box p{font-size:14px;margin:0 0 14px}
@@ -286,6 +293,10 @@ body.locked .app-footer,body.pending .app-footer{display:none}
 <div class="sub-gate" id="subGate">
   <div class="gate-box">
     <h1>Before you <span style="color:var(--red)">subscribe</span></h1>
+    <div class="plan-pick" role="radiogroup" aria-label="Choose a plan">
+      <label class="plan-opt" id="planOptMonthly"><input type="radio" name="sgPlan" value="monthly" checked><b>$3.99</b>per month</label>
+      <label class="plan-opt" id="planOptYearly"><input type="radio" name="sgPlan" value="yearly"><b>$29.99</b>per year<small>Save about 37%</small></label>
+    </div>
     <p id="sgText"></p>
     <p style="font-size:12px;color:var(--khaki)">Payments are handled by Stripe. See our <a href="/terms.html" target="_blank" rel="noopener">Terms of Service</a>.</p>
     <div class="btn-row" style="margin-top:6px;justify-content:center">
@@ -834,12 +845,23 @@ async function consumeGeneration() {
 }
 
 function goToCheckout(link = STRIPE_PAYMENT_LINK_MONTHLY) {
-  // Show the renewal terms right before the buyer is sent to Stripe.
-  const yearly = (link === STRIPE_PAYMENT_LINK_YEARLY);
-  $('sgText').textContent = yearly
-    ? 'Pro is $29.99 per year, plus any sales tax. It renews automatically each year until you cancel. Cancel anytime from Manage Subscription in the header; cancellation takes effect at the end of the billing period.'
-    : 'Pro is $3.99 per month, plus any sales tax. It renews automatically each month until you cancel. Cancel anytime from Manage Subscription in the header; cancellation takes effect at the end of the billing period.';
-  $('sgGo').onclick = () => { $('subGate').classList.remove('show'); proceedToCheckout(link); };
+  // Show the plan choice and the renewal terms right before the buyer is sent to Stripe.
+  const TEXT = {
+    monthly: 'Pro is $3.99 per month, plus any sales tax. It renews automatically each month until you cancel. Cancel anytime from Manage Subscription in the header; cancellation takes effect at the end of the billing period.',
+    yearly: 'Pro is $29.99 per year, plus any sales tax. It renews automatically each year until you cancel. Cancel anytime from Manage Subscription in the header; cancellation takes effect at the end of the billing period.'
+  };
+  const radios = document.querySelectorAll('input[name="sgPlan"]');
+  const show = plan => {
+    radios.forEach(r => { r.checked = (r.value === plan); r.parentElement.classList.toggle('on', r.checked); });
+    $('sgText').textContent = TEXT[plan];
+  };
+  radios.forEach(r => { r.onchange = () => show(r.value); });
+  show(link === STRIPE_PAYMENT_LINK_YEARLY ? 'yearly' : 'monthly');
+  $('sgGo').onclick = () => {
+    const plan = document.querySelector('input[name="sgPlan"]:checked').value;
+    $('subGate').classList.remove('show');
+    proceedToCheckout(plan === 'yearly' ? STRIPE_PAYMENT_LINK_YEARLY : STRIPE_PAYMENT_LINK_MONTHLY);
+  };
   $('sgCancel').onclick = () => { $('subGate').classList.remove('show'); };
   $('subGate').classList.add('show');
 }
