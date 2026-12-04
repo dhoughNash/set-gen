@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="/pw-reset.js" data-app="Set Gen" data-key="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlkeHJpeXdwa2tkcHR3Y3VxYWFqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1Njc5NjYsImV4cCI6MjA5NDE0Mzk2Nn0.SYACMatBKKEZV0Wo3rJ6iPSzt0E14qXjT2DieUsG9Zk"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#1A1714">
@@ -201,6 +202,15 @@ body.pending header,body.pending main{display:none}
 body.locked .app-footer,body.pending .app-footer{display:none}
 /* HELP */
 .btn-help{margin-left:14px;padding:4px 12px;font-size:11px;letter-spacing:1.5px;vertical-align:middle}
+.btn-faq{margin-left:6px;text-decoration:none}
+.free-note{text-align:center;font-size:13px;line-height:1.5;margin:-12px 0 14px}
+.free-note a{color:var(--red)}
+.gen-note{margin-top:8px;font-size:13px}
+.paste-box{margin-top:18px;border-top:1.5px dashed var(--ink);padding-top:12px}
+.paste-box textarea{width:100%;padding:8px 10px;border:1.5px solid var(--ink);background:#FCF7EA;font:14px/1.5 'Libre Franklin',sans-serif;color:var(--ink)}
+.paste-help{font-size:13px;margin-bottom:8px}
+.paste-row{border-bottom:1px solid var(--line);padding:5px 0;font-size:13px;overflow-wrap:anywhere}
+.paste-row.skip{color:var(--red)}
 .hp-overlay{position:fixed;inset:0;background:rgba(26,20,12,.62);z-index:9990;display:none;align-items:flex-start;justify-content:center;padding:24px 16px;overflow-y:auto}
 .hp-overlay.open{display:flex}
 .hp-sheet{position:relative;background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);max-width:880px;width:100%;padding:22px 24px 22px;margin:auto}
@@ -251,11 +261,13 @@ body.locked .app-footer,body.pending .app-footer{display:none}
   <div class="auth-box">
     <h1><img class="logo-img auth-logo" src="/logo.png" alt="Set Gen"></h1>
     <div class="auth-tagline" id="authTagline">Song catalog &amp; set list builder</div>
+    <div class="free-note">Free plan: 10 songs and 5 set generations in total.<br>Pro: $3.99/mo or $29.99/yr. <a href="/faq.html" target="_blank" rel="noopener">FAQ</a></div>
     <form id="authForm" onsubmit="return false;">
       <label for="authEmail">Email</label>
       <input type="text" id="authEmail" autocomplete="email" placeholder="you@example.com">
       <label for="authPassword">Password</label>
       <input type="password" id="authPassword" autocomplete="current-password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;">
+      <a href="#" id="authForgot" style="display:block;text-align:right;margin-top:6px;font-size:14px;color:inherit" onclick="MBReset.request(document.getElementById('authEmail').value.trim());return false;">Forgot password?</a>
       <label class="terms-check" id="authTermsWrap"><input type="checkbox" id="authTermsCheck"><span id="authTermsText">I have read and agree to the <a href="/terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
       <div class="auth-error" id="authError"></div>
       <div class="btn-row" style="margin-top:16px">
@@ -318,7 +330,7 @@ body.locked .app-footer,body.pending .app-footer{display:none}
 </div>
 <header>
   <h1><img class="logo-img" src="/logo.png" alt="Set Gen"></h1>
-  <div class="tagline"><span class="header-account" id="headerAccount"></span> <button type="button" class="btn ghost btn-help" id="btnHelp">Help</button></div>
+  <div class="tagline"><span class="header-account" id="headerAccount"></span> <button type="button" class="btn ghost btn-help" id="btnHelp">Help</button> <a class="btn ghost btn-help btn-faq" href="/faq.html" target="_blank" rel="noopener">FAQ</a></div>
 </header>
 <main>
   <section class="col-left">
@@ -413,6 +425,15 @@ body.locked .app-footer,body.pending .app-footer{display:none}
         <button class="btn ghost" id="btnCancel" style="display:none">Cancel Edit</button>
       </div>
     </form>
+    <div class="paste-box">
+      <button type="button" class="btn ghost small" id="btnPasteOpen" aria-expanded="false">Paste a list</button>
+      <div id="pastePanel" hidden>
+        <p class="paste-help" style="margin-top:10px">One song per line: <b>Title | length | tempo | original or cover | mood</b>. Title and length are required. Tempo is up, mid or down (blank means up). Columns copied from a spreadsheet work too.<br>Example: Neon Rain | 3:45 | mid | cover | rowdy</p>
+        <textarea id="pasteText" rows="8" aria-label="Song list" placeholder="One Bar Left in Lubbock | 3:30 | up | original"></textarea>
+        <div class="btn-row" style="margin-top:8px"><button type="button" class="btn small" id="btnPastePreview">Preview</button></div>
+        <div id="pastePreview"></div>
+      </div>
+    </div>
      </details>
    <details class="song-list" id="catalogBox">
       <summary>Catalog</summary>
@@ -456,6 +477,7 @@ body.locked .app-footer,body.pending .app-footer{display:none}
         <button class="btn ghost" id="btnPrint">Print</button>
         <button class="btn ghost" id="btnWord">Download for Word</button>
       </div>
+      <div class="gen-note" id="genNote"></div>
       <div class="gen-status" id="genStatus"></div>
     </div>
     <div class="gen-panel" style="margin-bottom:26px">
@@ -630,6 +652,7 @@ function setAuthMode(mode) {
   $('nhBtn').textContent   = su ? 'Back to Sign In' : 'Create Free Account';
   $('nhBtn').classList.toggle('alt', su);
   $('authTermsWrap').style.display = su ? 'block' : 'none';
+  $('authForgot').style.display = su ? 'none' : 'block';
   $('authLegalNote').style.display = su ? 'none' : '';
   setAuthError('');
   showAuthForm();
@@ -825,6 +848,8 @@ function renderHeaderAccount() {
     const left = Math.max(0, FREE_GENERATION_LIMIT - gensUsed);
     proBadge = left + ' of ' + FREE_GENERATION_LIMIT + ' free sets left &bull; <a class="upgrade-link" id="btnUpgrade">Upgrade to Pro</a> &bull; ';
   }
+  const gensLeft = Math.max(0, FREE_GENERATION_LIMIT - gensUsed);
+  $('genNote').textContent = isPro() ? '' : 'Free plan: Generate Set List and The Perfect Set each use one of your ' + FREE_GENERATION_LIMIT + ' free sets every time. ' + gensLeft + ' left.';
   $('headerAccount').innerHTML = proBadge + esc(currentUser.email) + ' &bull; <a id="btnLogout">Log Out</a>';
   $('btnLogout').addEventListener('click', async () => { await db.auth.signOut(); });
   if ($('btnUpgrade')) $('btnUpgrade').addEventListener('click', () => goToCheckout());
@@ -946,6 +971,74 @@ $('btnSave').addEventListener('click', async () => {
   }
 });
 $('btnCancel').addEventListener('click', resetForm);
+
+/* ── PASTE A LIST ── */
+function parseSongList(text) {
+  const have = new Set(songs.map(s => s.title.toLowerCase()));
+  let room = isPro() ? Infinity : Math.max(0, FREE_SONG_LIMIT - songs.length);
+  return text.split('\n').map((raw, i) => {
+    const line = raw.trim();
+    if (!line) return null;
+    const item = { n: i + 1, line, song: null, reason: '' };
+    let parts = line.split(/[|\t]/).map(x => x.trim());
+    if (parts.length === 1) {
+      const m = line.match(/^(.*?)[\s,–-]+(\d{1,2}:\d{2})$/);
+      if (m) parts = [m[1].trim(), m[2]];
+    }
+    const [title, length, tempo = '', type = '', mood = ''] = parts;
+    const t = (length || '').match(/^(\d{1,2}):([0-5]\d)$/);
+    const len = t ? (+t[1]) * 60 + (+t[2]) : 0;
+    const tp = tempo.toLowerCase().replace(/[\s-]*tempo$/, '');
+    const tempoVal = !tp ? 'up' : ({ up: 'up', mid: 'mid', medium: 'mid', down: 'down', slow: 'down', fast: 'up' })[tp];
+    const ty = type.toLowerCase();
+    const typeVal = !ty || ty.startsWith('orig') ? 'original' : ty.startsWith('cover') ? 'cover' : null;
+    if (!title) item.reason = 'no title';
+    else if (!len) item.reason = 'length must look like 3:45';
+    else if (!tempoVal) item.reason = 'tempo must be up, mid or down';
+    else if (!typeVal) item.reason = 'type must be original or cover';
+    else if (have.has(title.toLowerCase())) item.reason = 'a song with this title is already listed';
+    else if (room < 1) item.reason = 'over the free limit of ' + FREE_SONG_LIMIT + ' songs';
+    else {
+      room--; have.add(title.toLowerCase());
+      item.song = { id: 's' + Date.now() + '-' + i, title, tempo: tempoVal, type: typeVal, len, intro: 0, mood, staple: false, voicing: '', capo: 0, tuning: '' };
+    }
+    return item;
+  }).filter(Boolean);
+}
+function clearPastePreview() { $('pastePreview').innerHTML = ''; }
+$('btnPasteOpen').addEventListener('click', () => {
+  const open = $('pastePanel').hidden;
+  $('pastePanel').hidden = !open;
+  $('btnPasteOpen').setAttribute('aria-expanded', String(open));
+  if (open) $('pasteText').focus();
+});
+$('pasteText').addEventListener('input', clearPastePreview);
+$('btnPastePreview').addEventListener('click', () => {
+  const items = parseSongList($('pasteText').value);
+  const box = $('pastePreview');
+  if (!items.length) { box.innerHTML = '<div class="paste-row skip">Paste at least one song.</div>'; return; }
+  const good = items.filter(x => x.song), bad = items.filter(x => !x.song);
+  box.innerHTML =
+    '<p class="paste-help" style="margin-top:10px"><b>' + good.length + '</b> to add, <b>' + bad.length + '</b> to skip. Nothing is saved yet.</p>' +
+    good.map(x => '<div class="paste-row">' + esc(x.song.title) + ' &bull; ' + fmt(x.song.len) + ' &bull; ' + x.song.tempo + ' &bull; ' + x.song.type + (x.song.mood ? ' &bull; ' + esc(x.song.mood) : '') + '</div>').join('') +
+    bad.map(x => '<div class="paste-row skip">Line ' + x.n + ' skipped, ' + x.reason + ': ' + esc(x.line) + '</div>').join('') +
+    (good.length ? '<div class="btn-row" style="margin-top:10px"><button type="button" class="btn red small" id="btnPasteSave">Add ' + good.length + ' song' + (good.length === 1 ? '' : 's') + '</button></div>' : '') +
+    '<div class="paste-row skip" id="pasteError" style="border:0"></div>';
+  if (good.length) $('btnPasteSave').addEventListener('click', () => savePasted(good, bad));
+});
+async function savePasted(good, bad) {
+  $('btnPasteSave').disabled = true; $('pasteText').disabled = true;
+  let added = 0, error = '';
+  for (const x of good) {
+    try { await upsertSong(x.song); songs = [...songs, x.song]; added++; }
+    catch (e) { error = String(e.message).includes('FREE_SONG_LIMIT') ? 'Free plan is limited to ' + FREE_SONG_LIMIT + ' songs.' : 'Error saving: ' + e.message; break; }
+  }
+  $('pasteText').disabled = false;
+  // anything not saved stays in the box
+  $('pasteText').value = good.slice(added).concat(bad).sort((a, b) => a.n - b.n).map(x => x.line).join('\n');
+  renderSongs(); renderMoodFilter(); renderSetlist();
+  $('pastePreview').innerHTML = '<p class="paste-help" style="margin-top:10px">Added ' + added + ' song' + (added === 1 ? '' : 's') + '.' + ($('pasteText').value ? ' Lines not added are still in the box.' : '') + '</p>' + (error ? '<div class="paste-row skip">' + esc(error) + '</div>' : '');
+}
 function resetForm() {
   editingId = null;
   $('fTitle').value=''; $('fMin').value=''; $('fSec').value=''; $('fMood').value='';
