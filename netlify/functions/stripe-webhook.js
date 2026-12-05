@@ -14,7 +14,8 @@ const SET_GEN_PRICES = new Set([
 ]);
 const isSetGenSub = sub => (sub.items?.data || []).some(i => SET_GEN_PRICES.has(i.price?.id));
 
-async function patchSubscription(filter, fields) {
+// Throws when the update fails, so the handler can tell Stripe to try again.
+async function patchSubscription(filter, fields, { mustMatch = false } = {}) {
   const res = await fetch(`${process.env.SUPABASE_URL}/rest/v1/subscriptions?${filter}`, {
     method: 'PATCH',
     headers: {
@@ -23,27 +24,19 @@ async function patchSubscription(filter, fields) {
       'Content-Type': 'application/json',
       'Content-Profile': 'setgen',
       'Accept-Profile': 'setgen',
-      Prefer: 'return=minimal',
+      Prefer: 'return=representation',
     },
     body: JSON.stringify({ ...fields, updated_at: new Date().toISOString() }),
   });
   if (!res.ok) {
-    console.error('Supabase update failed:', res.status, await res.text());
+    throw new Error(`Supabase update failed: ${res.status} ${await res.text()}`);
+  }
+  if (mustMatch && !(await res.json()).length) {
+    throw new Error(`Supabase update matched no subscription row (${filter})`);
   }
 }
 
-exports.handler = async function (event) {
-  const signature = event.headers['stripe-signature'];
-  const rawBody = event.isBase64Encoded ? Buffer.from(event.body, 'base64') : event.body;
-
-  let stripeEvent;
-  try {
-    stripeEvent = stripe.webhooks.constructEvent(rawBody, signature, process.env.STRIPE_WEBHOOK_SECRET);
-  } catch (err) {
-    console.error('Webhook signature verification failed:', err.message);
-    return { statusCode: 400, body: `Webhook Error: ${err.message}` };
-  }
-
+async function applyEvent(stripeEvent) {
   switch (stripeEvent.type) {
     case 'checkout.session.completed': {
       const session = stripeEvent.data.object;
@@ -55,7 +48,7 @@ exports.handler = async function (event) {
       await patchSubscription(`user_id=eq.${userId}`, {
         status: 'active',
         stripe_customer_id: customerId,
-      });
+      }, { mustMatch: true });
       break;
     }
 
@@ -79,6 +72,27 @@ exports.handler = async function (event) {
 
     default:
       break;
+  }
+}
+
+exports.handler = async function (event) {
+  const signature = event.headers['stripe-signature'];
+  const rawBody = event.isBase64Encoded ? Buffer.from(event.body, 'base64') : event.body;
+
+  let stripeEvent;
+  try {
+    stripeEvent = stripe.webhooks.constructEvent(rawBody, signature, process.env.STRIPE_WEBHOOK_SECRET);
+  } catch (err) {
+    console.error('Webhook signature verification failed:', err.message);
+    return { statusCode: 400, body: `Webhook Error: ${err.message}` };
+  }
+
+  try {
+    await applyEvent(stripeEvent);
+  } catch (err) {
+    // A non-200 reply makes Stripe retry the event later.
+    console.error('Webhook processing failed:', err.message);
+    return { statusCode: 500, body: 'Processing failed' };
   }
 
   return { statusCode: 200, body: 'OK' };
