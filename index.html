@@ -142,15 +142,15 @@ body.locked header,body.locked main{display:none}
 
 /* NEW HERE (sign-up prompt) */
 .new-here{margin-top:18px;padding-top:16px;border-top:2px solid var(--ink);text-align:center;}
-.nh-title{font-family:'Oswald',sans-serif;font-weight:600;font-size:22px;line-height:1.1;text-transform:uppercase;color:#E4572E;text-align:center;margin-bottom:6px;}
+.nh-title{font-family:'Oswald',sans-serif;font-weight:600;font-size:22px;line-height:1.1;text-transform:uppercase;color:var(--red);text-align:center;margin-bottom:6px;}
 .nh-text{font-size:14px;line-height:1.5;color:var(--ink);text-align:center;margin-bottom:12px;}
-.nh-btn{display:block;width:100%;height:50px;padding:0 10px;background:#E4572E;color:#fff;border:2px solid var(--ink);border-radius:0;font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;cursor:pointer;}
-.nh-btn:hover{background:var(--ink);color:var(--paper)}
+.nh-btn{display:block;width:100%;height:50px;padding:0 10px;background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:0;font-family:'Oswald',sans-serif;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;cursor:pointer;}
+.nh-btn:hover{background:var(--red);color:var(--paper)}
 .nh-btn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .nh-btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
 .nh-btn.alt:hover{background:var(--ink);color:var(--paper)}
 .nh-btn:disabled{opacity:.55;cursor:not-allowed}
-.nh-btn:disabled:hover{background:#E4572E;color:#fff}
+.nh-btn:disabled:hover{background:var(--ink);color:var(--paper)}
 .nh-btn.alt:disabled:hover{background:transparent;color:var(--ink)}
 
 /* CHECK YOUR INBOX */
@@ -203,8 +203,8 @@ body.locked .app-footer,body.pending .app-footer{display:none}
 /* HELP */
 .btn-help{margin-left:14px;padding:4px 12px;font-size:11px;letter-spacing:1.5px;vertical-align:middle}
 .btn-faq{margin-left:6px;text-decoration:none}
-.free-note{text-align:center;font-size:13px;line-height:1.5;margin:-12px 0 14px}
-.free-note a{color:var(--red)}
+.faq-link{text-align:center;font-size:13px;margin-top:10px}
+.faq-link a{color:var(--red)}
 .gen-note{margin-top:8px;font-size:13px}
 .paste-box{margin-top:18px;border-top:1.5px dashed var(--ink);padding-top:12px}
 .paste-box textarea{width:100%;padding:8px 10px;border:1.5px solid var(--ink);background:#FCF7EA;font:14px/1.5 'Libre Franklin',sans-serif;color:var(--ink)}
@@ -261,7 +261,6 @@ body.locked .app-footer,body.pending .app-footer{display:none}
   <div class="auth-box">
     <h1><img class="logo-img auth-logo" src="/logo.png" alt="Set Gen"></h1>
     <div class="auth-tagline" id="authTagline">Song catalog &amp; set list builder</div>
-    <div class="free-note">Free plan: 10 songs and 5 set generations in total.<br>Pro: $3.99/mo or $39.99/yr. <a href="/faq.html" target="_blank" rel="noopener">FAQ</a></div>
     <form id="authForm" onsubmit="return false;">
       <label for="authEmail">Email</label>
       <input type="text" id="authEmail" autocomplete="email" placeholder="you@example.com">
@@ -288,6 +287,7 @@ body.locked .app-footer,body.pending .app-footer{display:none}
       <button type="button" class="nh-btn alt" id="ciResend">Resend email</button>
     </div>
     <div class="legal-note" id="authLegalNote">By logging in you agree to our <a href="/terms.html">Terms of Service</a> &bull; <a href="/privacy.html">Privacy Policy</a>.</div>
+    <div class="faq-link"><a href="/faq.html" target="_blank" rel="noopener">FAQ</a></div>
   </div>
 </div>
 <div class="terms-gate" id="termsGate">
