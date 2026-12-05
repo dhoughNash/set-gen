@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Set Gen">
-  <title>Set Gen</title>
+<title>Set Gen</title>
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@400;500;600&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous"></script>
 <style>
@@ -34,7 +34,7 @@ header h1 span{color:var(--red)}
 /* LAYOUT */
 main{display:grid;grid-template-columns:minmax(340px,460px) 1fr;gap:0;min-height:calc(100vh - 100px)}
 @media(max-width:900px){main{grid-template-columns:1fr}}
-  .col-left{border-right:2px solid var(--ink);padding:22px 24px 60px;background:var(--paper)}
+.col-left{border-right:2px solid var(--ink);padding:22px 24px 60px;background:var(--paper)}
 .col-right{padding:22px 28px 60px;background:var(--paper-deep)}
 h2{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:2.5px;font-size:14px;font-weight:600;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:baseline;}
 h2 .count{color:var(--khaki);letter-spacing:1px}
@@ -62,7 +62,7 @@ input:focus,select:focus{outline:3px solid var(--red);outline-offset:-1px}
 .btn-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 /* SONG LIST */
 .song-list{margin-top:26px}
-  .song-list summary{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:2.5px;font-size:14px;font-weight:600;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:14px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;}
+.song-list summary{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:2.5px;font-size:14px;font-weight:600;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:14px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:baseline;}
 .song-list summary::-webkit-details-marker{display:none}
 .song-list summary::after{content:"▼ SHOW";font-size:11px;color:var(--khaki);letter-spacing:1px}
 .song-list[open] summary::after{content:"▲ HIDE"}
@@ -96,7 +96,7 @@ input:focus,select:focus{outline:3px solid var(--red);outline-offset:-1px}
 .sl-row .num{font-family:'Alfa Slab One',serif;font-size:18px;color:var(--red);width:30px;flex-shrink:0}
 .sl-row .name{font-family:'Alfa Slab One',serif;font-size:21px;text-transform:uppercase;letter-spacing:.5px;flex:1;line-height:1.15;min-width:0}
 .sl-row .name .intro-flag{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:1px;color:var(--red);display:block;text-transform:uppercase}
-  .sl-row .name .staple-star{color:var(--red);font-size:.7em;vertical-align:middle;margin-left:2px}
+.sl-row .name .staple-star{color:var(--red);font-size:.7em;vertical-align:middle;margin-left:2px}
 .key-tag{color:var(--red);font-size:.82em;white-space:nowrap;text-transform:none}
 .key-tag sup{font-size:.62em;vertical-align:super}
 .sl-row .meta{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:1px;color:var(--khaki);text-transform:uppercase;white-space:nowrap}
@@ -122,7 +122,7 @@ input:focus,select:focus{outline:3px solid var(--red);outline-offset:-1px}
   body *{visibility:hidden}
   .setlist-card,.setlist-card *{visibility:visible}
   .setlist-card{position:absolute;top:0;left:0;width:100%;box-shadow:none;border:none}
- .sl-row .tools,.tape,.sl-row .meta,.sl-total,.intro-flag,#slAdd,.sl-break .mini{display:none!important}
+  .sl-row .tools,.tape,.sl-row .meta,.sl-total,.intro-flag,#slAdd,.sl-break .mini{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* AUTH GATE */
@@ -334,7 +334,7 @@ body.locked .app-footer,body.pending .app-footer{display:none}
 </header>
 <main>
   <section class="col-left">
-   <details class="song-list" id="dbBox" style="margin-top:0">
+    <details class="song-list" id="dbBox" style="margin-top:0">
       <summary>Song Database <span class="count" id="songCount"></span></summary>
     <form id="songForm" onsubmit="return false;">
       <label for="fTitle">Title</label>
@@ -434,8 +434,8 @@ body.locked .app-footer,body.pending .app-footer{display:none}
         <div id="pastePreview"></div>
       </div>
     </div>
-     </details>
-   <details class="song-list" id="catalogBox">
+    </details>
+    <details class="song-list" id="catalogBox">
       <summary>Catalog</summary>
       <div id="songList"></div>
     </details>
@@ -470,7 +470,7 @@ body.locked .app-footer,body.pending .app-footer{display:none}
       </div>
       <div style="margin-top:10px"><label for="gArtist">Artist / Band Name (optional)</label><input type="text" id="gArtist" autocomplete="off" placeholder="Shown under the date on your set list"></div>
       <div class="btn-row">
-       <button class="btn red" id="btnGenerate">Generate Set List</button>
+        <button class="btn red" id="btnGenerate">Generate Set List</button>
         <button class="btn gold" id="btnPerfectSet">&#11088; The Perfect Set</button>
         <button class="btn ghost" id="btnClearSet">Clear Set</button>
         <button class="btn ghost" id="btnSaveSet">Save Set</button>
@@ -573,11 +573,12 @@ body.locked .app-footer,body.pending .app-footer{display:none}
   </div>
 </div>
 <script>
-const SUPABASE_URL      = 'https://ydxriywpkkdptwcuqaaj.supabase.co';
+const SUPABASE_URL = 'https://ydxriywpkkdptwcuqaaj.supabase.co';
 const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlkeHJpeXdwa2tkcHR3Y3VxYWFqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1Njc5NjYsImV4cCI6MjA5NDE0Mzk2Nn0.SYACMatBKKEZV0Wo3rJ6iPSzt0E14qXjT2DieUsG9Zk';
 const { createClient } = supabase;
 const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { db: { schema: 'setgen' } });
 const SETLIST_KEY_BASE = 'setlist-dev-setlist-v1';
+
 function setlistKey() { return currentUser ? SETLIST_KEY_BASE + '-' + currentUser.id : SETLIST_KEY_BASE + '-anon'; }
 /* ── DB ── */
 async function loadSongs() {
@@ -609,14 +610,23 @@ async function deleteSetlistDb(id) {
   const { error } = await db.from('setlists').delete().eq('id', id);
   if (error) throw new Error(error.message);
 }
+
 function loadSetlist() { try { return JSON.parse(localStorage.getItem(setlistKey())) || []; } catch { return []; } }
+
 function saveSetlist(s) { localStorage.setItem(setlistKey(), JSON.stringify(s)); }
 /* ── HELPERS ── */
 const $ = id => document.getElementById(id);
 /* ── STATE ── */
-let songs = [], setlist = [], savedSetlists = [], editingId = null, currentUser = null;
-let subStatus = 'free', unlimited = false, gensUsed = 0;
-let songsFailed = false, setsFailed = false;
+let songs = [],
+  setlist = [],
+  savedSetlists = [],
+  editingId = null,
+  currentUser = null;
+let subStatus = 'free',
+  unlimited = false,
+  gensUsed = 0;
+let songsFailed = false,
+  setsFailed = false;
 const isPro = () => subStatus === 'active' || unlimited;
 async function init() {
   $('gArtist').value = localStorage.getItem(artistKey()) || '';
@@ -633,16 +643,25 @@ async function init() {
   songs = loadedSongs || [];
   savedSetlists = loadedSets || [];
   setlist = loadSetlist();
-  if (songsFailed || setsFailed) { $('dbBox').open = true; $('catalogBox').open = true; }
-  renderSongs(); renderMoodFilter(); renderSetlist(); renderSavedSetlists();
+  if (songsFailed || setsFailed) { $('dbBox').open = true;
+    $('catalogBox').open = true; }
+  renderSongs();
+  renderMoodFilter();
+  renderSetlist();
+  renderSavedSetlists();
 }
 /* ── AUTH ── */
-let authMode = 'signin', authBusy = false;
-let pendingEmail = '', resendTimer = null, resending = false;
+let authMode = 'signin',
+  authBusy = false;
+let pendingEmail = '',
+  resendTimer = null,
+  resending = false;
 const TAGLINE_DEFAULT = 'Song catalog & set list builder';
 
 function authLabel() { return authMode === 'signup' ? 'Sign Up' : 'Log In'; }
-function setAuthError(msg) { $('authError').style.color = 'var(--red)'; $('authError').textContent = msg || ''; }
+
+function setAuthError(msg) { $('authError').style.color = 'var(--red)';
+  $('authError').textContent = msg || ''; }
 
 function showAuthForm() {
   $('checkInbox').classList.remove('show');
@@ -657,8 +676,8 @@ function setAuthMode(mode) {
   $('authSubmit').textContent = authLabel();
   $('authPassword').setAttribute('autocomplete', su ? 'new-password' : 'current-password');
   $('nhTitle').textContent = su ? 'Already have an account?' : 'New here?';
-  $('nhText').textContent  = su ? 'Sign in with your email and password.' : 'Create a free account to get started.';
-  $('nhBtn').textContent   = su ? 'Back to Sign In' : 'Create Free Account';
+  $('nhText').textContent = su ? 'Sign in with your email and password.' : 'Create a free account to get started.';
+  $('nhBtn').textContent = su ? 'Back to Sign In' : 'Create Free Account';
   $('nhBtn').classList.toggle('alt', su);
   $('authTermsWrap').style.display = su ? 'block' : 'none';
   $('authForgot').style.display = su ? 'none' : 'block';
@@ -677,15 +696,17 @@ function startResendLock() {
   b.textContent = 'Resend email (' + left + ')';
   resendTimer = setInterval(() => {
     left--;
-    if (left <= 0) { clearInterval(resendTimer); b.disabled = false; b.textContent = 'Resend email'; }
-    else b.textContent = 'Resend email (' + left + ')';
+    if (left <= 0) { clearInterval(resendTimer);
+      b.disabled = false;
+      b.textContent = 'Resend email'; } else b.textContent = 'Resend email (' + left + ')';
   }, 1000);
 }
 
 function showCheckInbox(email) {
   pendingEmail = email;
   $('ciEmail').textContent = email;
-  $('ciStatus').textContent = ''; $('ciStatus').classList.remove('err');
+  $('ciStatus').textContent = '';
+  $('ciStatus').classList.remove('err');
   $('authForm').style.display = 'none';
   $('newHere').style.display = 'none';
   $('checkInbox').classList.add('show');
@@ -704,13 +725,15 @@ $('ciResend').addEventListener('click', async () => {
   resending = true;
   $('ciResend').disabled = true;
   const st = $('ciStatus');
-  st.classList.remove('err'); st.textContent = 'Sending\u2026';
+  st.classList.remove('err');
+  st.textContent = 'Sending\u2026';
   try {
     const { error } = await db.auth.resend({ type: 'signup', email: pendingEmail, options: { emailRedirectTo: window.location.origin + '/' } });
     if (error) throw error;
     st.textContent = 'Sent again. Check your inbox.';
   } catch (e) {
-    st.classList.add('err'); st.textContent = e.message;
+    st.classList.add('err');
+    st.textContent = e.message;
   } finally {
     resending = false;
     startResendLock();
@@ -719,7 +742,8 @@ $('ciResend').addEventListener('click', async () => {
 
 $('authSubmit').addEventListener('click', async () => {
   if (authBusy) return;
-  const email = $('authEmail').value.trim(), password = $('authPassword').value;
+  const email = $('authEmail').value.trim(),
+    password = $('authPassword').value;
   if (!email || !password) { setAuthError('Enter an email and password.'); return; }
   if (authMode === 'signup' && !$('authTermsCheck').checked) { setAuthError('Please check the box to agree to the Terms of Service and Privacy Policy.'); return; }
   setAuthError('');
@@ -755,20 +779,28 @@ $('authSubmit').addEventListener('click', async () => {
 $('authPassword').addEventListener('keydown', e => { if (e.key === 'Enter') $('authSubmit').click(); });
 // Bump this when terms.html or privacy.html change in a way users must re-accept.
 const TERMS_VERSION = '2026-11-17';
+
 function checkTerms(user) {
   const md = (user && user.user_metadata) || {};
   if (md.setgen_terms_version === TERMS_VERSION) { $('termsGate').classList.remove('show'); return; }
-  $('tgCheck').checked = false; $('tgBtn').disabled = true; $('tgError').textContent = '';
+  $('tgCheck').checked = false;
+  $('tgBtn').disabled = true;
+  $('tgError').textContent = '';
   $('termsGate').classList.add('show');
 }
 $('tgCheck').addEventListener('change', () => { $('tgBtn').disabled = !$('tgCheck').checked; });
-$('tgLogout').addEventListener('click', async () => { $('termsGate').classList.remove('show'); await db.auth.signOut(); });
+$('tgLogout').addEventListener('click', async () => { $('termsGate').classList.remove('show');
+  await db.auth.signOut(); });
 $('tgBtn').addEventListener('click', async () => {
   if (!$('tgCheck').checked) return;
-  $('tgBtn').disabled = true; $('tgBtn').textContent = 'Saving\u2026'; $('tgError').textContent = '';
+  $('tgBtn').disabled = true;
+  $('tgBtn').textContent = 'Saving\u2026';
+  $('tgError').textContent = '';
   const { error } = await db.auth.updateUser({ data: { setgen_terms_version: TERMS_VERSION, setgen_terms_accepted_at: new Date().toISOString(), setgen_terms_text: $('tgCheck').nextElementSibling.textContent.trim() } });
   $('tgBtn').textContent = 'Accept & Continue';
-  if (error) { $('tgError').style.color = 'var(--red)'; $('tgError').textContent = 'Could not save your acceptance. Please try again.'; $('tgBtn').disabled = false; return; }
+  if (error) { $('tgError').style.color = 'var(--red)';
+    $('tgError').textContent = 'Could not save your acceptance. Please try again.';
+    $('tgBtn').disabled = false; return; }
   $('termsGate').classList.remove('show');
 });
 let resolvedUserId = null;
@@ -782,7 +814,8 @@ async function onLogin(user) {
     const joined = await pub.rpc('join_app', { p_app: 'setgen' });
     if (!joined.error) {
       const again = await pub.rpc('check_app_access', { p_app: 'setgen' });
-      hasAccess = again.data; error = again.error;
+      hasAccess = again.data;
+      error = again.error;
     } else { error = joined.error; }
   }
   if (error || !hasAccess) {
@@ -799,23 +832,33 @@ async function onLogin(user) {
   renderHeaderAccount();
   await init();
 }
+
 function onLogout() {
   currentUser = null;
   resolvedUserId = null;
-  subStatus = 'free'; unlimited = false; gensUsed = 0;
+  subStatus = 'free';
+  unlimited = false;
+  gensUsed = 0;
   document.body.classList.remove('pending');
   document.body.classList.add('locked');
-  $('authEmail').value = ''; $('authPassword').value = '';
+  $('authEmail').value = '';
+  $('authPassword').value = '';
   clearUserData();
 }
 // Wipes everything belonging to the last account. Their stored data is untouched.
 function clearUserData() {
-  songs = []; setlist = []; savedSetlists = [];
-  songsFailed = false; setsFailed = false;
+  songs = [];
+  setlist = [];
+  savedSetlists = [];
+  songsFailed = false;
+  setsFailed = false;
   resetForm();
   ['gArtist', 'gShow', 'gDate', 'gOriginals', 'gCovers', 'pasteText'].forEach(id => { $(id).value = ''; });
   ['pastePreview', 'headerAccount', 'genNote', 'genStatus'].forEach(id => { $(id).textContent = ''; });
-  renderSongs(); renderMoodFilter(); renderSetlist(); renderSavedSetlists();
+  renderSongs();
+  renderMoodFilter();
+  renderSetlist();
+  renderSavedSetlists();
 }
 $('btnCheckApproval').addEventListener('click', async () => {
   if (currentUser) onLogin(currentUser);
@@ -833,7 +876,7 @@ db.auth.onAuthStateChange((event, session) => {
 /* ── SUBSCRIPTION / MONETIZATION (Stripe Managed Payments) ──
    Live Stripe Payment Links and customer portal. These charge real money. */
 const STRIPE_PAYMENT_LINK_MONTHLY = 'https://buy.stripe.com/4gMdRbeAg8v50BL0MD9R600'; // $3.99/mo
-const STRIPE_PAYMENT_LINK_YEARLY  = 'https://buy.stripe.com/cNidRbcs826Hckt7b19R60h';  // $39.99/yr
+const STRIPE_PAYMENT_LINK_YEARLY = 'https://buy.stripe.com/cNidRbcs826Hckt7b19R60h'; // $39.99/yr
 const STRIPE_PORTAL_LINK = 'https://billing.stripe.com/p/login/4gMdRbeAg8v50BL0MD9R600';
 // Free plan: 10 songs, 5 set generations (lifetime), no saved sets, no print/Word.
 // These are also enforced in Supabase (setgen schema) — the checks here just give friendly prompts.
@@ -845,7 +888,9 @@ async function loadSubscriptionStatus() {
   if (!data && !error) {
     // First login since subscriptions existed — create their free-tier row.
     await db.from('subscriptions').insert({ user_id: currentUser.id, status: 'free' });
-    subStatus = 'free'; unlimited = false; gensUsed = 0;
+    subStatus = 'free';
+    unlimited = false;
+    gensUsed = 0;
   } else {
     subStatus = data ? data.status : 'free';
     unlimited = data ? !!data.unlimited : false;
@@ -878,7 +923,8 @@ async function consumeGeneration() {
     if (confirm('You’ve used your ' + FREE_GENERATION_LIMIT + ' free sets. Upgrade to Pro ($3.99/mo or $39.99/yr) for unlimited sets?')) goToCheckout();
     return false;
   }
-  if (data.used !== null && data.used !== undefined) { gensUsed = data.used; renderHeaderAccount(); }
+  if (data.used !== null && data.used !== undefined) { gensUsed = data.used;
+    renderHeaderAccount(); }
   return true;
 }
 
@@ -890,7 +936,8 @@ function goToCheckout(link = STRIPE_PAYMENT_LINK_MONTHLY) {
   };
   const radios = document.querySelectorAll('input[name="sgPlan"]');
   const show = plan => {
-    radios.forEach(r => { r.checked = (r.value === plan); r.parentElement.classList.toggle('on', r.checked); });
+    radios.forEach(r => { r.checked = (r.value === plan);
+      r.parentElement.classList.toggle('on', r.checked); });
     $('sgText').textContent = TEXT[plan];
   };
   radios.forEach(r => { r.onchange = () => show(r.value); });
@@ -903,6 +950,7 @@ function goToCheckout(link = STRIPE_PAYMENT_LINK_MONTHLY) {
   $('sgCancel').onclick = () => { $('subGate').classList.remove('show'); };
   $('subGate').classList.add('show');
 }
+
 function proceedToCheckout(link) {
   // client_reference_id is how the webhook matches the Stripe customer back
   // to this Supabase user — Managed Payments still honors this Payment Link param.
@@ -911,26 +959,31 @@ function proceedToCheckout(link) {
     '&prefilled_email=' + encodeURIComponent(currentUser.email);
   window.location.href = url;
 }
-const fmt = s => Math.floor(s/60) + ':' + String(s%60).padStart(2,'0');
-const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' } [c]));
 const songById = id => songs.find(s => s.id === id);
 const songTime = (s, ci) => s.len + (ci ? s.intro : 0);
 const status = msg => $('genStatus').textContent = msg;
 /* ── KEY / VOICING DISPLAY ── */
-const NOTE_NAMES = ['C','C&#9839;','D','E&#9837;','E','F','F&#9839;','G','A&#9837;','A','B&#9837;','B'];
-const SHAPE_ROOTS = { A:9, C:0, D:2, E:4, G:7 };
-const OPEN_ROOTS  = { 'Open B':11, 'Open D':2, 'Open E':4, 'Open G':7 };
+const NOTE_NAMES = ['C', 'C&#9839;', 'D', 'E&#9837;', 'E', 'F', 'F&#9839;', 'G', 'A&#9837;', 'A', 'B&#9837;', 'B'];
+const SHAPE_ROOTS = { A: 9, C: 0, D: 2, E: 4, G: 7 };
+const OPEN_ROOTS = { 'Open B': 11, 'Open D': 2, 'Open E': 4, 'Open G': 7 };
+
 function artistKey() { return 'setgen-artist-' + (currentUser ? currentUser.id : 'anon'); }
+
 function pitchKey() { return 'setgen-pitch-' + (currentUser ? currentUser.id : 'anon'); }
+
 function pitchOffset() { return parseInt($('gPitch').value, 10) || 0; }
+
 function keyDisplayHTML(s) {
-  const cap  = parseInt(s.capo, 10) || 0;     // capo as entered (standard pitch)
-  const disp = cap - pitchOffset();           // compensated capo at current tuning
-  const tun  = s.tuning || '';
-  const sup  = n => n !== 0 ? '<sup>' + (n < 0 ? '&#8722;' + Math.abs(n) : n) + '</sup>' : '';
+  const cap = parseInt(s.capo, 10) || 0; // capo as entered (standard pitch)
+  const disp = cap - pitchOffset(); // compensated capo at current tuning
+  const tun = s.tuning || '';
+  const sup = n => n !== 0 ? '<sup>' + (n < 0 ? '&#8722;' + Math.abs(n) : n) + '</sup>' : '';
   const concertFrom = root => NOTE_NAMES[(((root + cap) % 12) + 12) % 12];
   const showConcert = cap !== 0 || disp !== 0;
-  let stage = '', concert = '';
+  let stage = '',
+    concert = '';
   if (OPEN_ROOTS[tun] !== undefined) {
     stage = tun + sup(disp);
     if (showConcert) concert = concertFrom(OPEN_ROOTS[tun]);
@@ -946,17 +999,23 @@ function keyDisplayHTML(s) {
 }
 $('gPitch').addEventListener('change', () => {
   localStorage.setItem(pitchKey(), $('gPitch').value);
-  renderSongs(); renderSetlist();
+  renderSongs();
+  renderSetlist();
 });
+
 function segInit(id, def) {
   $(id).querySelectorAll('button').forEach(b => {
-    b.addEventListener('click', () => { $(id).querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); });
+    b.addEventListener('click', () => { $(id).querySelectorAll('button').forEach(x => x.classList.remove('on'));
+      b.classList.add('on'); });
   });
   segSet(id, def);
 }
+
 function segSet(id, v) { $(id).querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
+
 function segGet(id) { const on = $(id).querySelector('button.on'); return on ? on.dataset.v : null; }
-segInit('fTempo','up'); segInit('fType','original');
+segInit('fTempo', 'up');
+segInit('fType', 'original');
 /* ── SONG CRUD ── */
 function offerSongUpgrade() {
   if (confirm('Free plan is limited to ' + FREE_SONG_LIMIT + ' songs. Upgrade to Pro ($3.99/mo or $39.99/yr) for unlimited songs?')) goToCheckout();
@@ -964,23 +1023,33 @@ function offerSongUpgrade() {
 $('btnSave').addEventListener('click', async () => {
   const title = $('fTitle').value.trim();
   if (!title) { $('fTitle').focus(); return; }
-  const len = (parseInt($('fMin').value)||0)*60 + (parseInt($('fSec').value)||0);
+  const len = (parseInt($('fMin').value) || 0) * 60 + (parseInt($('fSec').value) || 0);
   if (len <= 0) { $('fMin').focus(); return; }
   if (!editingId && !isPro() && songs.length >= FREE_SONG_LIMIT) {
     offerSongUpgrade();
     return;
   }
   const song = {
-    id: editingId || ('s' + Date.now() + Math.floor(Math.random()*999)),
-    title, tempo: segGet('fTempo')||'up', type: segGet('fType')||'original',
-    len, intro: parseInt($('fIntro').value)||0, mood: $('fMood').value.trim(), staple: $('fStaple').checked,
-    voicing: $('fVoicing').value, capo: parseInt($('fCapo').value, 10) || 0, tuning: $('fTuning').value
+    id: editingId || ('s' + Date.now() + Math.floor(Math.random() * 999)),
+    title,
+    tempo: segGet('fTempo') || 'up',
+    type: segGet('fType') || 'original',
+    len,
+    intro: parseInt($('fIntro').value) || 0,
+    mood: $('fMood').value.trim(),
+    staple: $('fStaple').checked,
+    voicing: $('fVoicing').value,
+    capo: parseInt($('fCapo').value, 10) || 0,
+    tuning: $('fTuning').value
   };
   try {
     await upsertSong(song);
     songs = editingId ? songs.map(s => s.id === editingId ? song : s) : [...songs, song];
-    resetForm(); renderSongs(); renderMoodFilter(); renderSetlist();
-  } catch(e) {
+    resetForm();
+    renderSongs();
+    renderMoodFilter();
+    renderSetlist();
+  } catch (e) {
     if (String(e.message).includes('FREE_SONG_LIMIT')) {
       offerSongUpgrade();
     } else { status('Error saving: ' + e.message); }
@@ -1015,12 +1084,14 @@ function parseSongList(text) {
     else if (have.has(title.toLowerCase())) item.reason = 'a song with this title is already listed';
     else if (room < 1) item.reason = 'over the free limit of ' + FREE_SONG_LIMIT + ' songs';
     else {
-      room--; have.add(title.toLowerCase());
+      room--;
+      have.add(title.toLowerCase());
       item.song = { id: 's' + Date.now() + '-' + i, title, tempo: tempoVal, type: typeVal, len, intro: 0, mood, staple: false, voicing: '', capo: 0, tuning: '' };
     }
     return item;
   }).filter(Boolean);
 }
+
 function clearPastePreview() { $('pastePreview').innerHTML = ''; }
 $('btnPasteOpen').addEventListener('click', () => {
   const open = $('pastePanel').hidden;
@@ -1033,7 +1104,8 @@ $('btnPastePreview').addEventListener('click', () => {
   const items = parseSongList($('pasteText').value);
   const box = $('pastePreview');
   if (!items.length) { box.innerHTML = '<div class="paste-row skip">Paste at least one song.</div>'; return; }
-  const good = items.filter(x => x.song), bad = items.filter(x => !x.song);
+  const good = items.filter(x => x.song),
+    bad = items.filter(x => !x.song);
   box.innerHTML =
     '<p class="paste-help" style="margin-top:10px"><b>' + good.length + '</b> to add, <b>' + bad.length + '</b> to skip. Nothing is saved yet.</p>' +
     good.map(x => '<div class="paste-row">' + esc(x.song.title) + ' &bull; ' + fmt(x.song.len) + ' &bull; ' + x.song.tempo + ' &bull; ' + x.song.type + (x.song.mood ? ' &bull; ' + esc(x.song.mood) : '') + '</div>').join('') +
@@ -1043,46 +1115,74 @@ $('btnPastePreview').addEventListener('click', () => {
   if (good.length) $('btnPasteSave').addEventListener('click', () => savePasted(good, bad));
 });
 async function savePasted(good, bad) {
-  $('btnPasteSave').disabled = true; $('pasteText').disabled = true;
-  let added = 0, error = '';
+  $('btnPasteSave').disabled = true;
+  $('pasteText').disabled = true;
+  let added = 0,
+    error = '';
   for (const x of good) {
-    try { await upsertSong(x.song); songs = [...songs, x.song]; added++; }
-    catch (e) { error = String(e.message).includes('FREE_SONG_LIMIT') ? 'Free plan is limited to ' + FREE_SONG_LIMIT + ' songs.' : 'Error saving: ' + e.message; break; }
+    try { await upsertSong(x.song);
+      songs = [...songs, x.song];
+      added++; } catch (e) { error = String(e.message).includes('FREE_SONG_LIMIT') ? 'Free plan is limited to ' + FREE_SONG_LIMIT + ' songs.' : 'Error saving: ' + e.message; break; }
   }
   $('pasteText').disabled = false;
   // anything not saved stays in the box
   $('pasteText').value = good.slice(added).concat(bad).sort((a, b) => a.n - b.n).map(x => x.line).join('\n');
-  renderSongs(); renderMoodFilter(); renderSetlist();
+  renderSongs();
+  renderMoodFilter();
+  renderSetlist();
   $('pastePreview').innerHTML = '<p class="paste-help" style="margin-top:10px">Added ' + added + ' song' + (added === 1 ? '' : 's') + '.' + ($('pasteText').value ? ' Lines not added are still in the box.' : '') + '</p>' + (error ? '<div class="paste-row skip">' + esc(error) + '</div>' : '');
 }
+
 function resetForm() {
   editingId = null;
-  $('fTitle').value=''; $('fMin').value=''; $('fSec').value=''; $('fMood').value='';
-  $('fIntro').value='0'; $('fStaple').checked=false;
-  $('fVoicing').value=''; $('fCapo').value='0'; $('fTuning').value='';
-  segSet('fTempo','up'); segSet('fType','original');
-  $('btnSave').textContent='Add Song'; $('btnCancel').style.display='none';
+  $('fTitle').value = '';
+  $('fMin').value = '';
+  $('fSec').value = '';
+  $('fMood').value = '';
+  $('fIntro').value = '0';
+  $('fStaple').checked = false;
+  $('fVoicing').value = '';
+  $('fCapo').value = '0';
+  $('fTuning').value = '';
+  segSet('fTempo', 'up');
+  segSet('fType', 'original');
+  $('btnSave').textContent = 'Add Song';
+  $('btnCancel').style.display = 'none';
 }
+
 function editSong(id) {
-  const s = songById(id); if (!s) return;
+  const s = songById(id);
+  if (!s) return;
   editingId = id;
-  $('fTitle').value=s.title; $('fMin').value=Math.floor(s.len/60); $('fSec').value=s.len%60;
-  $('fIntro').value=String(s.intro); $('fMood').value=s.mood||''; $('fStaple').checked=!!s.staple;
-  $('fVoicing').value=s.voicing||''; $('fCapo').value=String(parseInt(s.capo,10)||0); $('fTuning').value=s.tuning||'';
-  segSet('fTempo',s.tempo); segSet('fType',s.type);
-  $('btnSave').textContent='Save Changes'; $('btnCancel').style.display='inline-block';
+  $('fTitle').value = s.title;
+  $('fMin').value = Math.floor(s.len / 60);
+  $('fSec').value = s.len % 60;
+  $('fIntro').value = String(s.intro);
+  $('fMood').value = s.mood || '';
+  $('fStaple').checked = !!s.staple;
+  $('fVoicing').value = s.voicing || '';
+  $('fCapo').value = String(parseInt(s.capo, 10) || 0);
+  $('fTuning').value = s.tuning || '';
+  segSet('fTempo', s.tempo);
+  segSet('fType', s.type);
+  $('btnSave').textContent = 'Save Changes';
+  $('btnCancel').style.display = 'inline-block';
   $('fTitle').focus();
 }
 async function deleteSong(id) {
   const s = songById(id);
-  if (!confirm('Delete "' + (s?s.title:'this song') + '"?')) return;
+  if (!confirm('Delete "' + (s ? s.title : 'this song') + '"?')) return;
   try {
     await deleteSongDb(id);
     songs = songs.filter(x => x.id !== id);
     setlist = setlist.filter(x => x.songId !== id);
-    saveSetlist(setlist); renderSongs(); renderMoodFilter(); renderSetlist();
-  } catch(e) { status('Error deleting: ' + e.message); }
+    saveSetlist(setlist);
+    renderSongs();
+    renderMoodFilter();
+    renderSetlist();
+  } catch (e) { status('Error deleting: ' + e.message); }
 }
+
 function renderSongs() {
   if (songsFailed) {
     $('songCount').textContent = '';
@@ -1091,89 +1191,100 @@ function renderSongs() {
   }
   $('songCount').textContent = !isPro() ? songs.length + ' of ' + FREE_SONG_LIMIT + ' songs' : (songs.length ? songs.length + ' songs' : '');
   const el = $('songList');
-  if (!songs.length) { el.innerHTML='<div class="empty-note">No songs yet.</div>'; return; }
-  el.innerHTML = songs.slice().sort((a,b)=>a.title.localeCompare(b.title)).map(s =>
+  if (!songs.length) { el.innerHTML = '<div class="empty-note">No songs yet.</div>'; return; }
+  el.innerHTML = songs.slice().sort((a, b) => a.title.localeCompare(b.title)).map(s =>
     '<div class="song-item">' +
-      '<div class="t-title">' + esc(s.title) + '<small>' + fmt(s.len) + (keyDisplayHTML(s)?' &bull; '+keyDisplayHTML(s):'') + (s.intro?' + '+fmt(s.intro)+' intro':'') + (s.mood?' &bull; '+esc(s.mood):'') + '</small></div>' +
-      '<span class="badge ' + s.tempo + '">' + s.tempo + '</span>' +
-      (s.type==='cover'?'<span class="badge cover">Cover</span>':'') +
-      (s.staple?'<span class="badge staple">&#9733; Staple</span>':'') +
-      '<button class="mini" onclick="editSong(\'' + s.id + '\')">&#9998;</button>' +
-      '<button class="mini" onclick="deleteSong(\'' + s.id + '\')">&#10005;</button>' +
+    '<div class="t-title">' + esc(s.title) + '<small>' + fmt(s.len) + (keyDisplayHTML(s) ? ' &bull; ' + keyDisplayHTML(s) : '') + (s.intro ? ' + ' + fmt(s.intro) + ' intro' : '') + (s.mood ? ' &bull; ' + esc(s.mood) : '') + '</small></div>' +
+    '<span class="badge ' + s.tempo + '">' + s.tempo + '</span>' +
+    (s.type === 'cover' ? '<span class="badge cover">Cover</span>' : '') +
+    (s.staple ? '<span class="badge staple">&#9733; Staple</span>' : '') +
+    '<button class="mini" onclick="editSong(\'' + s.id + '\')">&#9998;</button>' +
+    '<button class="mini" onclick="deleteSong(\'' + s.id + '\')">&#10005;</button>' +
     '</div>'
   ).join('');
 }
+
 function renderMoodFilter() {
-  const moods = [...new Set(songs.map(s=>s.mood).filter(Boolean))].sort();
-  const sel=$('gMood'), cur=sel.value;
-  sel.innerHTML='<option value="">All moods</option>'+moods.map(m=>'<option value="'+esc(m)+'">'+esc(m)+'</option>').join('');
-  sel.value=(cur&&moods.includes(cur))?cur:'';
+  const moods = [...new Set(songs.map(s => s.mood).filter(Boolean))].sort();
+  const sel = $('gMood'),
+    cur = sel.value;
+  sel.innerHTML = '<option value="">All moods</option>' + moods.map(m => '<option value="' + esc(m) + '">' + esc(m) + '</option>').join('');
+  sel.value = (cur && moods.includes(cur)) ? cur : '';
 }
 /* ── GENERATOR ── */
-function shuffle(a) { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]]; } return a; }
 $('btnGenerate').addEventListener('click', async () => {
-  const target = (parseInt($('gTarget').value)||45)*60;
+  const target = (parseInt($('gTarget').value) || 45) * 60;
   const ci = $('gIntros').checked;
   const mood = $('gMood').value;
   const nOrig = $('gOriginals').value !== '' ? parseInt($('gOriginals').value) : null;
-  const nCov  = $('gCovers').value    !== '' ? parseInt($('gCovers').value)    : null;
-  const poolAll  = songs.filter(s => !mood || s.mood===mood);
-  const poolOrig = poolAll.filter(s => s.type==='original');
-  const poolCov  = poolAll.filter(s => s.type==='cover');
-  if (nOrig!==null && poolOrig.length<nOrig) { status('Not enough originals (have '+poolOrig.length+', need '+nOrig+').'); return; }
-  if (nCov !==null && poolCov.length <nCov)  { status('Not enough covers (have '+poolCov.length+', need '+nCov+').'); return; }
+  const nCov = $('gCovers').value !== '' ? parseInt($('gCovers').value) : null;
+  const poolAll = songs.filter(s => !mood || s.mood === mood);
+  const poolOrig = poolAll.filter(s => s.type === 'original');
+  const poolCov = poolAll.filter(s => s.type === 'cover');
+  if (nOrig !== null && poolOrig.length < nOrig) { status('Not enough originals (have ' + poolOrig.length + ', need ' + nOrig + ').'); return; }
+  if (nCov !== null && poolCov.length < nCov) { status('Not enough covers (have ' + poolCov.length + ', need ' + nCov + ').'); return; }
   // Staples are forced in — EXCEPT for a type with an explicit count, which acts
   // as a hard cap. Staples of a capped type stop being auto-locked and instead
   // become priority candidates (preferred first) that never exceed the count.
   const stapleIds = new Set(songs.filter(s => s.staple).map(s => s.id));
-  const staples   = songs.filter(s => s.staple
-    && !(nOrig!==null && s.type==='original')
-    && !(nCov !==null && s.type==='cover'));
-  const locked    = setlist.filter(x => x.locked && songById(x.songId));
-  const lockedIds = new Set([...locked.map(x=>x.songId), ...staples.map(s=>s.id)]);
-  const lockedAll = [...locked, ...staples.filter(s=>!locked.find(x=>x.songId===s.id)).map(s=>({songId:s.id,locked:true}))];
-  let best=null, bestDiff=Infinity;
-  for (let attempt=0; attempt<400; attempt++) {
-    let list  = lockedAll.map(x=>songById(x.songId)).filter(Boolean);
-    let total = list.reduce((t,s)=>t+songTime(s,ci),0);
-    const lOrig = list.filter(s=>s.type==='original').length;
-    const lCov  = list.filter(s=>s.type==='cover').length;
-    const byStaple = a => a.sort((x,y)=>(stapleIds.has(y.id)?1:0)-(stapleIds.has(x.id)?1:0));
-    const aOrig = byStaple(shuffle(poolOrig.filter(s=>!lockedIds.has(s.id))));
-    const aCov  = byStaple(shuffle(poolCov.filter(s=>!lockedIds.has(s.id))));
+  const staples = songs.filter(s => s.staple &&
+    !(nOrig !== null && s.type === 'original') &&
+    !(nCov !== null && s.type === 'cover'));
+  const locked = setlist.filter(x => x.locked && songById(x.songId));
+  const lockedIds = new Set([...locked.map(x => x.songId), ...staples.map(s => s.id)]);
+  const lockedAll = [...locked, ...staples.filter(s => !locked.find(x => x.songId === s.id)).map(s => ({ songId: s.id, locked: true }))];
+  let best = null,
+    bestDiff = Infinity;
+  for (let attempt = 0; attempt < 400; attempt++) {
+    let list = lockedAll.map(x => songById(x.songId)).filter(Boolean);
+    let total = list.reduce((t, s) => t + songTime(s, ci), 0);
+    const lOrig = list.filter(s => s.type === 'original').length;
+    const lCov = list.filter(s => s.type === 'cover').length;
+    const byStaple = a => a.sort((x, y) => (stapleIds.has(y.id) ? 1 : 0) - (stapleIds.has(x.id) ? 1 : 0));
+    const aOrig = byStaple(shuffle(poolOrig.filter(s => !lockedIds.has(s.id))));
+    const aCov = byStaple(shuffle(poolCov.filter(s => !lockedIds.has(s.id))));
     let picks = [];
-    if (nOrig!==null) { const need=nOrig-lOrig; if(need>aOrig.length) continue; if(need>0) picks.push(...aOrig.slice(0,need)); }
-    if (nCov !==null) { const need=nCov -lCov;  if(need>aCov.length)  continue; if(need>0) picks.push(...aCov.slice(0,need));  }
-    for (const s of picks) { total+=songTime(s,ci); list.push(s); }
-    const usedIds = new Set([...lockedIds, ...picks.map(s=>s.id)]);
-    const filler  = shuffle(poolAll.filter(s => {
+    if (nOrig !== null) { const need = nOrig - lOrig; if (need > aOrig.length) continue; if (need > 0) picks.push(...aOrig.slice(0, need)); }
+    if (nCov !== null) { const need = nCov - lCov; if (need > aCov.length) continue; if (need > 0) picks.push(...aCov.slice(0, need)); }
+    for (const s of picks) { total += songTime(s, ci);
+      list.push(s); }
+    const usedIds = new Set([...lockedIds, ...picks.map(s => s.id)]);
+    const filler = shuffle(poolAll.filter(s => {
       if (usedIds.has(s.id)) return false;
-      if (nOrig!==null && s.type==='original') return false;
-      if (nCov !==null && s.type==='cover')    return false;
+      if (nOrig !== null && s.type === 'original') return false;
+      if (nCov !== null && s.type === 'cover') return false;
       return true;
     }));
     for (const s of filler) {
-      const t=songTime(s,ci);
-      if (total+t<=target+60) { list.push(s); total+=t; }
-      if (total>=target-90) break;
+      const t = songTime(s, ci);
+      if (total + t <= target + 60) { list.push(s);
+        total += t; }
+      if (total >= target - 90) break;
     }
-    if (list.length<2) continue;
-    const arranged=arrangeSet(list);
-    const diff=Math.abs(target-total)+(total>target+60?10000:0)+arranged.broken.length*5000;
-    if (diff<bestDiff) { bestDiff=diff; best={list:arranged.list,total,broken:arranged.broken}; }
-    if (bestDiff<=45) break;
+    if (list.length < 2) continue;
+    const arranged = arrangeSet(list);
+    const diff = Math.abs(target - total) + (total > target + 60 ? 10000 : 0) + arranged.broken.length * 5000;
+    if (diff < bestDiff) { bestDiff = diff;
+      best = { list: arranged.list, total, broken: arranged.broken }; }
+    if (bestDiff <= 45) break;
   }
   if (!best) { status('Could not build a set — try loosening the rules.'); return; }
   if (!(await consumeGeneration())) return;
-  setlist = best.list.map(s=>({songId:s.id, locked: locked.some(x=>x.songId===s.id)}));
-  saveSetlist(setlist); renderSetlist();
-  const oc=best.list.filter(s=>s.type==='original').length, cc=best.list.filter(s=>s.type==='cover').length;
-  status('Set built: '+best.list.length+' songs ('+oc+' orig / '+cc+' covers), '+fmt(best.total)+' against a '+fmt(target)+' target.'+(best.broken.length?' Couldn’t meet: '+best.broken.join(', ')+'.':''));
+  setlist = best.list.map(s => ({ songId: s.id, locked: locked.some(x => x.songId === s.id) }));
+  saveSetlist(setlist);
+  renderSetlist();
+  const oc = best.list.filter(s => s.type === 'original').length,
+    cc = best.list.filter(s => s.type === 'cover').length;
+  status('Set built: ' + best.list.length + ' songs (' + oc + ' orig / ' + cc + ' covers), ' + fmt(best.total) + ' against a ' + fmt(target) + ' target.' + (best.broken.length ? ' Couldn’t meet: ' + best.broken.join(', ') + '.' : ''));
 });
 // Orders the songs to satisfy the checked rules. When the chosen songs make a rule
 // impossible, it gets as close as it can and reports the rule in `broken`.
 function arrangeSet(list) {
-  const openUp = $('gOpenUp').checked, closeUp = $('gCloseUp').checked, noBB = $('gNoBB').checked;
+  const openUp = $('gOpenUp').checked,
+    closeUp = $('gCloseUp').checked,
+    noBB = $('gNoBB').checked;
   const rest = shuffle(list.slice());
   const takeUp = () => { const i = rest.findIndex(s => s.tempo === 'up'); return i < 0 ? null : rest.splice(i, 1)[0]; };
   const first = openUp ? takeUp() : null;
@@ -1208,42 +1319,46 @@ function arrangeSet(list) {
 // best-hitter, two power-hitter/anthem slots, a single emotional pivot (the one
 // ballad/acoustic moment — never doubled up), the setup, and the finale.
 const GOLDEN_BEATS = [
-  {frac:0.000, want:['up'],          staple:true},
-  {frac:0.125, want:['up','mid']},
-  {frac:0.250, want:['mid','up'],    staple:true},
-  {frac:0.375, want:['up'],          staple:true},
-  {frac:0.500, want:['up'],          staple:true},
-  {frac:0.625, want:['mid','up']},
-  {frac:0.750, want:['down','mid']},
-  {frac:0.875, want:['mid','up']},
-  {frac:1.000, want:['up'],          staple:true}
+  { frac: 0.000, want: ['up'], staple: true },
+  { frac: 0.125, want: ['up', 'mid'] },
+  { frac: 0.250, want: ['mid', 'up'], staple: true },
+  { frac: 0.375, want: ['up'], staple: true },
+  { frac: 0.500, want: ['up'], staple: true },
+  { frac: 0.625, want: ['mid', 'up'] },
+  { frac: 0.750, want: ['down', 'mid'] },
+  { frac: 0.875, want: ['mid', 'up'] },
+  { frac: 1.000, want: ['up'], staple: true }
 ];
 
 function buildGoldenChunk(poolAll, usedGlobal, targetSec, ci, wantOrig, wantCov) {
   const localUsed = new Set();
-  let origCount=0, covCount=0;
+  let origCount = 0,
+    covCount = 0;
   // A requested count is a hard cap: once it is reached, that type is off the table.
-  const underCap = s => s.type==='original' ? (wantOrig==null || origCount<wantOrig) : (wantCov==null || covCount<wantCov);
+  const underCap = s => s.type === 'original' ? (wantOrig == null || origCount < wantOrig) : (wantCov == null || covCount < wantCov);
   const isAvail = s => !usedGlobal.has(s.id) && !localUsed.has(s.id) && underCap(s);
+
   function typeScore(s) {
-    if (wantOrig==null && wantCov==null) return 0;
-    const origRoom = wantOrig==null ? Infinity : (wantOrig - origCount);
-    const covRoom  = wantCov ==null ? Infinity : (wantCov  - covCount);
-    return s.type==='original' ? -origRoom : -covRoom;
+    if (wantOrig == null && wantCov == null) return 0;
+    const origRoom = wantOrig == null ? Infinity : (wantOrig - origCount);
+    const covRoom = wantCov == null ? Infinity : (wantCov - covCount);
+    return s.type === 'original' ? -origRoom : -covRoom;
   }
-  function claim(s){ localUsed.add(s.id); if(s.type==='original') origCount++; else covCount++; }
+
+  function claim(s) { localUsed.add(s.id); if (s.type === 'original') origCount++;
+    else covCount++; }
 
   function pickForBeat(beat) {
     for (const tempo of beat.want) {
-      let cands = poolAll.filter(s => isAvail(s) && s.tempo===tempo);
+      let cands = poolAll.filter(s => isAvail(s) && s.tempo === tempo);
       if (!cands.length) continue;
-      if (beat.staple) { const st=cands.filter(s=>s.staple); if (st.length) cands=st; }
-      cands = shuffle(cands.slice()).sort((a,b)=>typeScore(a)-typeScore(b));
+      if (beat.staple) { const st = cands.filter(s => s.staple); if (st.length) cands = st; }
+      cands = shuffle(cands.slice()).sort((a, b) => typeScore(a) - typeScore(b));
       return cands[0];
     }
     let any = poolAll.filter(isAvail);
     if (!any.length) return null;
-    any = shuffle(any.slice()).sort((a,b)=>typeScore(a)-typeScore(b));
+    any = shuffle(any.slice()).sort((a, b) => typeScore(a) - typeScore(b));
     return any[0];
   }
 
@@ -1252,217 +1367,272 @@ function buildGoldenChunk(poolAll, usedGlobal, targetSec, ci, wantOrig, wantCov)
     if (s) claim(s);
     return { beat, song: s };
   }).filter(a => a.song);
-  if (!anchors.length) return { list:[], total:0 };
+  if (!anchors.length) return { list: [], total: 0 };
 
   function pickFiller() {
-    let cands = poolAll.filter(s => isAvail(s) && s.tempo!=='down');
+    let cands = poolAll.filter(s => isAvail(s) && s.tempo !== 'down');
     if (!cands.length) cands = poolAll.filter(isAvail);
     if (!cands.length) return null;
-    cands = shuffle(cands.slice()).sort((a,b)=>typeScore(a)-typeScore(b));
+    cands = shuffle(cands.slice()).sort((a, b) => typeScore(a) - typeScore(b));
     return cands[0];
   }
 
-  const list=[]; let elapsed=0;
+  const list = [];
+  let elapsed = 0;
   anchors.forEach((a, idx) => {
     const targetElapsed = a.beat.frac * targetSec;
-    if (idx>0) {
-      let guard=0;
-      while (elapsed < targetElapsed - 30 && guard<30) {
+    if (idx > 0) {
+      let guard = 0;
+      while (elapsed < targetElapsed - 30 && guard < 30) {
         const f = pickFiller();
         if (!f) break;
         const t = songTime(f, ci);
         if (elapsed + t > targetElapsed + 90) break;
-        claim(f); list.push(f); elapsed+=t; guard++;
+        claim(f);
+        list.push(f);
+        elapsed += t;
+        guard++;
       }
     }
-    list.push(a.song); elapsed+=songTime(a.song,ci);
+    list.push(a.song);
+    elapsed += songTime(a.song, ci);
   });
   return { list, total: elapsed };
 }
 
 function splitCount(total, parts) {
-  if (total==null) return new Array(parts).fill(null);
-  const base=Math.floor(total/parts); let rem=total-base*parts;
-  return Array.from({length:parts},(_,i)=>base+(i<rem?1:0));
+  if (total == null) return new Array(parts).fill(null);
+  const base = Math.floor(total / parts);
+  let rem = total - base * parts;
+  return Array.from({ length: parts }, (_, i) => base + (i < rem ? 1 : 0));
 }
 
 $('btnPerfectSet').addEventListener('click', async () => {
-  const targetTotalSec=(parseInt($('gTarget').value)||45)*60;
-  const ci=$('gIntros').checked;
-  const mood=$('gMood').value;
-  const nOrig=$('gOriginals').value!==''?parseInt($('gOriginals').value):null;
-  const nCov =$('gCovers').value !==''?parseInt($('gCovers').value) :null;
-  const poolAll=songs.filter(s=>!mood||s.mood===mood);
-  if (poolAll.length<2) { status('Need at least a couple songs in the catalog (matching your mood filter) to build a Perfect Set.'); return; }
+  const targetTotalSec = (parseInt($('gTarget').value) || 45) * 60;
+  const ci = $('gIntros').checked;
+  const mood = $('gMood').value;
+  const nOrig = $('gOriginals').value !== '' ? parseInt($('gOriginals').value) : null;
+  const nCov = $('gCovers').value !== '' ? parseInt($('gCovers').value) : null;
+  const poolAll = songs.filter(s => !mood || s.mood === mood);
+  if (poolAll.length < 2) { status('Need at least a couple songs in the catalog (matching your mood filter) to build a Perfect Set.'); return; }
 
-  const IDEAL_CHUNK=55*60;
-  const chunkCount=Math.max(1, Math.round(targetTotalSec/IDEAL_CHUNK));
-  const chunkTarget=targetTotalSec/chunkCount;
-  const origPerChunk=splitCount(nOrig,chunkCount), covPerChunk=splitCount(nCov,chunkCount);
+  const IDEAL_CHUNK = 55 * 60;
+  const chunkCount = Math.max(1, Math.round(targetTotalSec / IDEAL_CHUNK));
+  const chunkTarget = targetTotalSec / chunkCount;
+  const origPerChunk = splitCount(nOrig, chunkCount),
+    covPerChunk = splitCount(nCov, chunkCount);
 
-  const used=new Set(), result=[]; let totalRun=0, shortfall=false;
-  for (let c=0;c<chunkCount;c++) {
-    if (c>0) result.push({break:true, label:'SET BREAK \u2014 Set '+(c+1)});
-    const chunk=buildGoldenChunk(poolAll, used, chunkTarget, ci, origPerChunk[c], covPerChunk[c]);
-    if (!chunk.list.length) { shortfall=true; continue; }
-    chunk.list.forEach(s=>{ result.push({songId:s.id, locked:false}); used.add(s.id); });
-    totalRun+=chunk.total;
+  const used = new Set(),
+    result = [];
+  let totalRun = 0,
+    shortfall = false;
+  for (let c = 0; c < chunkCount; c++) {
+    if (c > 0) result.push({ break: true, label: 'SET BREAK \u2014 Set ' + (c + 1) });
+    const chunk = buildGoldenChunk(poolAll, used, chunkTarget, ci, origPerChunk[c], covPerChunk[c]);
+    if (!chunk.list.length) { shortfall = true; continue; }
+    chunk.list.forEach(s => { result.push({ songId: s.id, locked: false });
+      used.add(s.id); });
+    totalRun += chunk.total;
   }
-  if (!result.some(x=>x.songId)) { status('Could not build a Perfect Set — not enough songs match your filters.'); return; }
+  if (!result.some(x => x.songId)) { status('Could not build a Perfect Set — not enough songs match your filters.'); return; }
 
   if (!(await consumeGeneration())) return;
-  setlist=result; saveSetlist(setlist); renderSetlist();
-  const setLabel = chunkCount>1 ? chunkCount+' sets, ' : '';
-  status('\u2b50 Perfect Set built: '+setLabel+fmt(totalRun)+' against a '+fmt(targetTotalSec)+' target, following Tom Jackson\u2019s flow.'+(shortfall?' (Catalog ran short for at least one set.)':''));
+  setlist = result;
+  saveSetlist(setlist);
+  renderSetlist();
+  const setLabel = chunkCount > 1 ? chunkCount + ' sets, ' : '';
+  status('\u2b50 Perfect Set built: ' + setLabel + fmt(totalRun) + ' against a ' + fmt(targetTotalSec) + ' target, following Tom Jackson\u2019s flow.' + (shortfall ? ' (Catalog ran short for at least one set.)' : ''));
 });
 
 /* ── SETLIST RENDER ── */
 function renderSetlist() {
   renderAddPicker();
-  const ci=$('gIntros').checked, rows=$('slRows'), show=$('gShow').value.trim();
-  $('slShow').textContent=show||'Set List';
-  const items=setlist.map(x=>songById(x.songId)).filter(Boolean);
-  if (!items.length) { $('slSub').textContent='Hit Generate to build a set'; $('slTune').style.display='none'; rows.innerHTML=''; $('slTotal').style.display='none'; return; }
-  const date=$('gDate').value.trim();
-  const artist=$('gArtist').value.trim();
-  $('slSub').textContent=[date,artist].filter(Boolean).join(' • ');
-  const tuneLabel=$('gPitch').selectedOptions[0].textContent;
-  $('slTune').textContent='Guitar: '+tuneLabel;
-  $('slTune').className='sub tune'+(pitchOffset()!==0?' alt':'');
-  $('slTune').style.display='';
-  let total=0, num=0;
-  rows.innerHTML=setlist.map((x,i)=>{
-    if (x.break) { return '<div class="sl-break">'+esc(x.label||'SET BREAK')+'<button class="mini" onclick="removeRow('+i+')">&#10005;</button></div>'; }
-    const s=songById(x.songId); if(!s) return '';
-    total+=songTime(s,ci); num++;
-    return '<div class="sl-row '+(x.locked?'locked':'')+'">' +
-      '<span class="num">'+num+'</span>' +
-    '<span class="name">'+esc(s.title)+(s.staple?' <span class="staple-star">&#9733;</span>':'')+(keyDisplayHTML(s)?' <span class="key-tag">'+keyDisplayHTML(s)+'</span>':'')+(s.intro?'<span class="intro-flag">'+fmt(s.intro)+' intro</span>':'')+'</span>' +
-      '<span class="meta arrow-'+s.tempo+'">'+fmt(s.len)+(s.type==='cover'?' &bull; cover':'')+'</span>' +
+  const ci = $('gIntros').checked,
+    rows = $('slRows'),
+    show = $('gShow').value.trim();
+  $('slShow').textContent = show || 'Set List';
+  const items = setlist.map(x => songById(x.songId)).filter(Boolean);
+  if (!items.length) { $('slSub').textContent = 'Hit Generate to build a set';
+    $('slTune').style.display = 'none';
+    rows.innerHTML = '';
+    $('slTotal').style.display = 'none'; return; }
+  const date = $('gDate').value.trim();
+  const artist = $('gArtist').value.trim();
+  $('slSub').textContent = [date, artist].filter(Boolean).join(' • ');
+  const tuneLabel = $('gPitch').selectedOptions[0].textContent;
+  $('slTune').textContent = 'Guitar: ' + tuneLabel;
+  $('slTune').className = 'sub tune' + (pitchOffset() !== 0 ? ' alt' : '');
+  $('slTune').style.display = '';
+  let total = 0,
+    num = 0;
+  rows.innerHTML = setlist.map((x, i) => {
+    if (x.break) { return '<div class="sl-break">' + esc(x.label || 'SET BREAK') + '<button class="mini" onclick="removeRow(' + i + ')">&#10005;</button></div>'; }
+    const s = songById(x.songId);
+    if (!s) return '';
+    total += songTime(s, ci);
+    num++;
+    return '<div class="sl-row ' + (x.locked ? 'locked' : '') + '">' +
+      '<span class="num">' + num + '</span>' +
+      '<span class="name">' + esc(s.title) + (s.staple ? ' <span class="staple-star">&#9733;</span>' : '') + (keyDisplayHTML(s) ? ' <span class="key-tag">' + keyDisplayHTML(s) + '</span>' : '') + (s.intro ? '<span class="intro-flag">' + fmt(s.intro) + ' intro</span>' : '') + '</span>' +
+      '<span class="meta arrow-' + s.tempo + '">' + fmt(s.len) + (s.type === 'cover' ? ' &bull; cover' : '') + '</span>' +
       '<span class="tools">' +
-        '<button class="mini" onclick="moveRow('+i+',-1)">&#8593;</button>' +
-        '<button class="mini" onclick="moveRow('+i+',1)">&#8595;</button>' +
-        '<button class="mini" onclick="toggleLock('+i+')">'+(x.locked?'&#128274;':'&#128275;')+'</button>' +
-        '<button class="mini" onclick="swapRow('+i+')">&#8635;</button>' +
-        '<button class="mini" onclick="removeRow('+i+')">&#10005;</button>' +
+      '<button class="mini" onclick="moveRow(' + i + ',-1)">&#8593;</button>' +
+      '<button class="mini" onclick="moveRow(' + i + ',1)">&#8595;</button>' +
+      '<button class="mini" onclick="toggleLock(' + i + ')">' + (x.locked ? '&#128274;' : '&#128275;') + '</button>' +
+      '<button class="mini" onclick="swapRow(' + i + ')">&#8635;</button>' +
+      '<button class="mini" onclick="removeRow(' + i + ')">&#10005;</button>' +
       '</span></div>';
   }).join('');
-  const target=(parseInt($('gTarget').value)||45)*60;
-  $('slTotal').style.display='flex';
-  $('slTargetNote').textContent='(target '+fmt(target)+')';
-  const clock=$('slClock');
-  clock.textContent=fmt(total);
-  clock.classList.toggle('over',total>target+60);
+  const target = (parseInt($('gTarget').value) || 45) * 60;
+  $('slTotal').style.display = 'flex';
+  $('slTargetNote').textContent = '(target ' + fmt(target) + ')';
+  const clock = $('slClock');
+  clock.textContent = fmt(total);
+  clock.classList.toggle('over', total > target + 60);
 }
-function moveRow(i,d){const j=i+d;if(j<0||j>=setlist.length)return;[setlist[i],setlist[j]]=[setlist[j],setlist[i]];saveSetlist(setlist);renderSetlist();}
-function toggleLock(i){setlist[i].locked=!setlist[i].locked;saveSetlist(setlist);renderSetlist();}
-function removeRow(i){setlist.splice(i,1);saveSetlist(setlist);renderSetlist();}
-  function renderAddPicker(){
-  const box=$('slAdd'), pick=$('slAddPick');
-  if(!setlist.filter(x=>songById(x.songId)).length){box.style.display='none';return;}
-  const used=new Set(setlist.map(x=>x.songId));
-  const pool=songs.filter(s=>!used.has(s.id)).sort((a,b)=>a.title.localeCompare(b.title));
-  if(!pool.length){box.style.display='none';return;}
-  const cur=pick.value;
-  pick.innerHTML='<option value="">Add a song&hellip;</option>'+pool.map(s=>'<option value="'+s.id+'">'+esc(s.title)+'</option>').join('');
-  pick.value=cur&&pool.some(s=>s.id===cur)?cur:'';
-  box.style.display='flex';
+
+function moveRow(i, d) { const j = i + d; if (j < 0 || j >= setlist.length) return;
+  [setlist[i], setlist[j]] = [setlist[j], setlist[i]];
+  saveSetlist(setlist);
+  renderSetlist(); }
+
+function toggleLock(i) { setlist[i].locked = !setlist[i].locked;
+  saveSetlist(setlist);
+  renderSetlist(); }
+
+function removeRow(i) { setlist.splice(i, 1);
+  saveSetlist(setlist);
+  renderSetlist(); }
+
+function renderAddPicker() {
+  const box = $('slAdd'),
+    pick = $('slAddPick');
+  if (!setlist.filter(x => songById(x.songId)).length) { box.style.display = 'none'; return; }
+  const used = new Set(setlist.map(x => x.songId));
+  const pool = songs.filter(s => !used.has(s.id)).sort((a, b) => a.title.localeCompare(b.title));
+  if (!pool.length) { box.style.display = 'none'; return; }
+  const cur = pick.value;
+  pick.innerHTML = '<option value="">Add a song&hellip;</option>' + pool.map(s => '<option value="' + s.id + '">' + esc(s.title) + '</option>').join('');
+  pick.value = cur && pool.some(s => s.id === cur) ? cur : '';
+  box.style.display = 'flex';
 }
-function addSongToSet(){
-  const id=$('slAddPick').value;
-  if(!id){status('Pick a song from the dropdown first.');return;}
-  setlist.unshift({songId:id,locked:false});
-  saveSetlist(setlist);renderSetlist();
+
+function addSongToSet() {
+  const id = $('slAddPick').value;
+  if (!id) { status('Pick a song from the dropdown first.'); return; }
+  setlist.unshift({ songId: id, locked: false });
+  saveSetlist(setlist);
+  renderSetlist();
 }
-function swapRow(i){
-  const used=new Set(setlist.map(x=>x.songId)), cur=songById(setlist[i].songId);
-  const pool=songs.filter(s=>!used.has(s.id)&&(!$('gMood').value||s.mood===$('gMood').value));
-  if(!pool.length){status('No unused songs left.');return;}
-  pool.sort((a,b)=>Math.abs(a.len-cur.len)+(a.tempo===cur.tempo?0:120)-(Math.abs(b.len-cur.len)+(b.tempo===cur.tempo?0:120)));
-  setlist[i]={songId:pool[Math.floor(Math.random()*Math.min(3,pool.length))].id,locked:false};
-  saveSetlist(setlist);renderSetlist();
+
+function swapRow(i) {
+  const used = new Set(setlist.map(x => x.songId)),
+    cur = songById(setlist[i].songId);
+  const pool = songs.filter(s => !used.has(s.id) && (!$('gMood').value || s.mood === $('gMood').value));
+  if (!pool.length) { status('No unused songs left.'); return; }
+  pool.sort((a, b) => Math.abs(a.len - cur.len) + (a.tempo === cur.tempo ? 0 : 120) - (Math.abs(b.len - cur.len) + (b.tempo === cur.tempo ? 0 : 120)));
+  setlist[i] = { songId: pool[Math.floor(Math.random() * Math.min(3, pool.length))].id, locked: false };
+  saveSetlist(setlist);
+  renderSetlist();
 }
-['gTarget','gIntros','gShow','gDate','gArtist'].forEach(id=>$(id).addEventListener('input',renderSetlist));
-$('gArtist').addEventListener('input',()=>{ if(currentUser) localStorage.setItem(artistKey(), $('gArtist').value); });
+['gTarget', 'gIntros', 'gShow', 'gDate', 'gArtist'].forEach(id => $(id).addEventListener('input', renderSetlist));
+$('gArtist').addEventListener('input', () => { if (currentUser) localStorage.setItem(artistKey(), $('gArtist').value); });
 /* ── SAVE / LOAD SETS ── */
 $('btnSaveSet').addEventListener('click', async () => {
-  if (!setlist.filter(x=>songById(x.songId)).length) { status('Generate a set first.'); return; }
+  if (!setlist.filter(x => songById(x.songId)).length) { status('Generate a set first.'); return; }
   if (!isPro()) {
     if (confirm('Saving sets is a Pro feature ($3.99/mo or $39.99/yr). Upgrade now?')) goToCheckout();
     return;
   }
-  const name=prompt('Name this set list:');
-  if (!name||!name.trim()) return;
+  const name = prompt('Name this set list:');
+  if (!name || !name.trim()) return;
   try {
-    const record=await saveSetlistDb(name.trim(),setlist,$('gShow').value.trim(),$('gDate').value.trim());
-    savedSetlists=[record,...savedSetlists]; renderSavedSetlists(); status('Saved: '+name.trim());
-  } catch(e){status('Error saving: '+e.message);}
+    const record = await saveSetlistDb(name.trim(), setlist, $('gShow').value.trim(), $('gDate').value.trim());
+    savedSetlists = [record, ...savedSetlists];
+    renderSavedSetlists();
+    status('Saved: ' + name.trim());
+  } catch (e) { status('Error saving: ' + e.message); }
 });
+
 function renderSavedSetlists() {
-  const el=$('savedSetlists');
-  if(setsFailed){el.innerHTML='<div class="empty-note">Couldn’t load your saved sets. Check your connection and reload the page.</div>';return;}
-  if(!savedSetlists.length){el.innerHTML='<div class="empty-note">No saved sets yet.</div>';return;}
-  el.innerHTML=savedSetlists.map(sl=>
+  const el = $('savedSetlists');
+  if (setsFailed) { el.innerHTML = '<div class="empty-note">Couldn’t load your saved sets. Check your connection and reload the page.</div>'; return; }
+  if (!savedSetlists.length) { el.innerHTML = '<div class="empty-note">No saved sets yet.</div>'; return; }
+  el.innerHTML = savedSetlists.map(sl =>
     '<div class="saved-set-item">' +
-      '<div class="saved-set-info"><strong>'+esc(sl.name)+'</strong>' +
-      '<small>'+[sl.show,sl.date].filter(Boolean).map(esc).join(' &bull; ')+'</small></div>' +
-      '<button class="btn small ghost" onclick="loadSavedSet(\''+sl.id+'\')">Load</button>' +
-      '<button class="mini" onclick="deleteSavedSet(\''+sl.id+'\')">&#10005;</button>' +
+    '<div class="saved-set-info"><strong>' + esc(sl.name) + '</strong>' +
+    '<small>' + [sl.show, sl.date].filter(Boolean).map(esc).join(' &bull; ') + '</small></div>' +
+    '<button class="btn small ghost" onclick="loadSavedSet(\'' + sl.id + '\')">Load</button>' +
+    '<button class="mini" onclick="deleteSavedSet(\'' + sl.id + '\')">&#10005;</button>' +
     '</div>'
   ).join('');
 }
+
 function loadSavedSet(id) {
-  const sl=savedSetlists.find(x=>x.id===id); if(!sl) return;
+  const sl = savedSetlists.find(x => x.id === id);
+  if (!sl) return;
   try {
-    setlist=JSON.parse(sl.items); saveSetlist(setlist);
-    if(sl.show) $('gShow').value=sl.show;
-    if(sl.date) $('gDate').value=sl.date;
-    renderSetlist(); status('Loaded: '+sl.name);
-  } catch(e){status('Error loading: '+e.message);}
+    setlist = JSON.parse(sl.items);
+    saveSetlist(setlist);
+    if (sl.show) $('gShow').value = sl.show;
+    if (sl.date) $('gDate').value = sl.date;
+    renderSetlist();
+    status('Loaded: ' + sl.name);
+  } catch (e) { status('Error loading: ' + e.message); }
 }
 async function deleteSavedSet(id) {
-  const sl=savedSetlists.find(x=>x.id===id);
-  if(!confirm('Delete "'+( sl?sl.name:'')+'"?')) return;
-  try { await deleteSetlistDb(id); savedSetlists=savedSetlists.filter(x=>x.id!==id); renderSavedSetlists(); }
-  catch(e){status('Error: '+e.message);}
+  const sl = savedSetlists.find(x => x.id === id);
+  if (!confirm('Delete "' + (sl ? sl.name : '') + '"?')) return;
+  try { await deleteSetlistDb(id);
+    savedSetlists = savedSetlists.filter(x => x.id !== id);
+    renderSavedSetlists(); } catch (e) { status('Error: ' + e.message); }
 }
 /* ── EXPORT ── */
-$('btnPrint').addEventListener('click',()=>{
+$('btnPrint').addEventListener('click', () => {
   if (!isPro()) {
     if (confirm('Print/export is a Pro feature ($3.99/mo or $39.99/yr). Upgrade now?')) goToCheckout();
     return;
   }
   window.print();
 });
-$('btnWord').addEventListener('click',()=>{
+$('btnWord').addEventListener('click', () => {
   if (!isPro()) {
     if (confirm('Word export is a Pro feature ($3.99/mo or $39.99/yr). Upgrade now?')) goToCheckout();
     return;
   }
-  const items=setlist.map(x=>songById(x.songId)).filter(Boolean);
-  if(!items.length){status('Generate a set first.');return;}
-  const show=esc($('gShow').value.trim()||'Set List'), date=esc($('gDate').value.trim()), artist=esc($('gArtist').value.trim().toUpperCase());
-  const byline=[date,artist].filter(Boolean).join(' &bull; ');
-  let num=0;
-  const rows=setlist.map(x=>{
-    if (x.break) return '<tr><td colspan="2" style="padding:14pt 0 10pt;text-align:center;font-size:11pt;letter-spacing:2pt;color:#8A7A55;font-family:Arial,sans-serif;font-weight:bold;border-top:2pt solid #000;border-bottom:2pt solid #000;">'+esc(x.label||'SET BREAK')+'</td></tr>';
-    const s=songById(x.songId); if(!s) return ''; num++;
-    return '<tr><td style="font-size:16pt;color:#A8231B;font-weight:bold;padding:8pt 10pt 8pt 0;vertical-align:top;">'+num+'.</td>' +
-      '<td style="font-size:20pt;font-weight:bold;text-transform:uppercase;padding:8pt 0;border-bottom:1pt dashed #999;">'+esc(s.title)+(s.staple?' <span style="color:#A8231B;font-size:15pt;">&#9733;</span>':'')+(keyDisplayHTML(s)?' <span style="font-size:14pt;color:#A8231B;text-transform:none;">'+keyDisplayHTML(s)+'</span>':'')+'</td></tr>';
+  const items = setlist.map(x => songById(x.songId)).filter(Boolean);
+  if (!items.length) { status('Generate a set first.'); return; }
+  const show = esc($('gShow').value.trim() || 'Set List'),
+    date = esc($('gDate').value.trim()),
+    artist = esc($('gArtist').value.trim().toUpperCase());
+  const byline = [date, artist].filter(Boolean).join(' &bull; ');
+  let num = 0;
+  const rows = setlist.map(x => {
+    if (x.break) return '<tr><td colspan="2" style="padding:14pt 0 10pt;text-align:center;font-size:11pt;letter-spacing:2pt;color:#8A7A55;font-family:Arial,sans-serif;font-weight:bold;border-top:2pt solid #000;border-bottom:2pt solid #000;">' + esc(x.label || 'SET BREAK') + '</td></tr>';
+    const s = songById(x.songId);
+    if (!s) return '';
+    num++;
+    return '<tr><td style="font-size:16pt;color:#A8231B;font-weight:bold;padding:8pt 10pt 8pt 0;vertical-align:top;">' + num + '.</td>' +
+      '<td style="font-size:20pt;font-weight:bold;text-transform:uppercase;padding:8pt 0;border-bottom:1pt dashed #999;">' + esc(s.title) + (s.staple ? ' <span style="color:#A8231B;font-size:15pt;">&#9733;</span>' : '') + (keyDisplayHTML(s) ? ' <span style="font-size:14pt;color:#A8231B;text-transform:none;">' + keyDisplayHTML(s) + '</span>' : '') + '</td></tr>';
   }).join('');
-  const html='<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+show+'</title></head><body style="font-family:Arial Black,Arial,sans-serif;">' +
-    '<div style="text-align:center;border-bottom:3pt solid #000;padding-bottom:10pt;margin-bottom:6pt;"><span style="font-size:28pt;font-weight:bold;text-transform:uppercase;">'+show+'</span><br>' +
-    (byline?'<span style="font-size:11pt;letter-spacing:2pt;color:#555;">'+byline+'</span><br>':'') +
-    '<span style="font-size:10pt;letter-spacing:2pt;color:'+(pitchOffset()!==0?'#A8231B':'#555')+';font-weight:bold;">GUITAR: '+$('gPitch').selectedOptions[0].textContent.toUpperCase()+'</span></div>' +
-    '<table style="width:100%;border-collapse:collapse;">'+rows+'</table></body></html>';
-  const blob=new Blob(['\ufeff'+html],{type:'application/msword'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob); a.download=($('gShow').value.trim().replace(/[^a-z0-9]+/gi,'-').replace(/^-+|-+$/g,'')||'set-list')+'.doc'; a.click();
+  const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>' + show + '</title></head><body style="font-family:Arial Black,Arial,sans-serif;">' +
+    '<div style="text-align:center;border-bottom:3pt solid #000;padding-bottom:10pt;margin-bottom:6pt;"><span style="font-size:28pt;font-weight:bold;text-transform:uppercase;">' + show + '</span><br>' +
+    (byline ? '<span style="font-size:11pt;letter-spacing:2pt;color:#555;">' + byline + '</span><br>' : '') +
+    '<span style="font-size:10pt;letter-spacing:2pt;color:' + (pitchOffset() !== 0 ? '#A8231B' : '#555') + ';font-weight:bold;">GUITAR: ' + $('gPitch').selectedOptions[0].textContent.toUpperCase() + '</span></div>' +
+    '<table style="width:100%;border-collapse:collapse;">' + rows + '</table></body></html>';
+  const blob = new Blob(['\ufeff' + html], { type: 'application/msword' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = ($('gShow').value.trim().replace(/[^a-z0-9]+/gi, '-').replace(/^-+|-+$/g, '') || 'set-list') + '.doc';
+  a.click();
   URL.revokeObjectURL(a.href);
 });
-$('btnClearSet').addEventListener('click',()=>{
-  if(setlist.filter(x=>songById(x.songId)).length && !confirm('Clear the current set? This empties the working setlist. Saved sets are not affected.')) return;
-  setlist=[]; saveSetlist(setlist); renderSetlist(); status('Set cleared.');
+$('btnClearSet').addEventListener('click', () => {
+  if (setlist.filter(x => songById(x.songId)).length && !confirm('Clear the current set? This empties the working setlist. Saved sets are not affected.')) return;
+  setlist = [];
+  saveSetlist(setlist);
+  renderSetlist();
+  status('Set cleared.');
 });
 </script>
 <script>
