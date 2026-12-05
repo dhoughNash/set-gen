@@ -1,4 +1,4 @@
-const CACHE_NAME = "setlist-dev-v1";
+const CACHE_NAME = "setlist-dev-v2";
 
 // Cache the app shell on install
 self.addEventListener("install", (event) => {
@@ -23,6 +23,7 @@ self.addEventListener("activate", (event) => {
 // Try the network first, fall back to cache if offline
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
+  if (new URL(event.request.url).origin !== self.location.origin) return;
   event.respondWith(
     fetch(event.request)
       .then((response) => {
