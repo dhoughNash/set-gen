@@ -5,10 +5,12 @@ const Stripe = require('stripe');
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
 
-// Only Set Gen's own prices count here ($3.99/mo and $29.99/yr).
+// Only Set Gen's own prices count here ($3.99/mo and $39.99/yr;
+// the retired $29.99/yr price stays listed).
 const SET_GEN_PRICES = new Set([
   'price_1U2GNxRru8MEHEIAbh36WqnR',
-  'price_1U2GOiRru8MEHEIAWs9AcQr6',
+  'price_1U2GOiRru8MEHEIAWs9AcQr6', // retired $29.99/yr
+  'price_1Uj7XORru8MEHEIApe2YcXHs', // $39.99/yr
 ]);
 const isSetGenSub = sub => (sub.items?.data || []).some(i => SET_GEN_PRICES.has(i.price?.id));
 

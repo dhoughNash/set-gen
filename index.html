@@ -261,7 +261,7 @@ body.locked .app-footer,body.pending .app-footer{display:none}
   <div class="auth-box">
     <h1><img class="logo-img auth-logo" src="/logo.png" alt="Set Gen"></h1>
     <div class="auth-tagline" id="authTagline">Song catalog &amp; set list builder</div>
-    <div class="free-note">Free plan: 10 songs and 5 set generations in total.<br>Pro: $3.99/mo or $29.99/yr. <a href="/faq.html" target="_blank" rel="noopener">FAQ</a></div>
+    <div class="free-note">Free plan: 10 songs and 5 set generations in total.<br>Pro: $3.99/mo or $39.99/yr. <a href="/faq.html" target="_blank" rel="noopener">FAQ</a></div>
     <form id="authForm" onsubmit="return false;">
       <label for="authEmail">Email</label>
       <input type="text" id="authEmail" autocomplete="email" placeholder="you@example.com">
@@ -307,7 +307,7 @@ body.locked .app-footer,body.pending .app-footer{display:none}
     <h1>Before you <span style="color:var(--red)">subscribe</span></h1>
     <div class="plan-pick" role="radiogroup" aria-label="Choose a plan">
       <label class="plan-opt" id="planOptMonthly"><input type="radio" name="sgPlan" value="monthly" checked><b>$3.99</b>per month</label>
-      <label class="plan-opt" id="planOptYearly"><input type="radio" name="sgPlan" value="yearly"><b>$29.99</b>per year<small>Save about 37%</small></label>
+      <label class="plan-opt" id="planOptYearly"><input type="radio" name="sgPlan" value="yearly"><b>$39.99</b>per year<small>Save about 16%</small></label>
     </div>
     <p id="sgText"></p>
     <p style="font-size:12px;color:var(--khaki)">Payments are handled by Stripe. See our <a href="/terms.html" target="_blank" rel="noopener">Terms of Service</a>.</p>
@@ -820,7 +820,7 @@ db.auth.onAuthStateChange((event, session) => {
 // Monthly: https://buy.stripe.com/test_9B65kF4ZG12Ddox0MD9R601
 // Yearly:  https://buy.stripe.com/test_4gMdRbeAg8v50BL0MD9R600
 const STRIPE_PAYMENT_LINK_MONTHLY = 'https://buy.stripe.com/4gMdRbeAg8v50BL0MD9R600'; // $3.99/mo (LIVE — real charges)
-const STRIPE_PAYMENT_LINK_YEARLY  = 'https://buy.stripe.com/9B65kF4ZG12Ddox0MD9R601';  // $29.99/yr (LIVE — real charges)
+const STRIPE_PAYMENT_LINK_YEARLY  = 'https://buy.stripe.com/cNidRbcs826Hckt7b19R60h';  // $39.99/yr (LIVE — real charges)
 const STRIPE_PORTAL_LINK = 'https://billing.stripe.com/p/login/4gMdRbeAg8v50BL0MD9R600';
 // Free plan: 10 songs, 5 set generations (lifetime), no saved sets, no print/Word.
 // These are also enforced in Supabase (setgen schema) — the checks here just give friendly prompts.
@@ -862,7 +862,7 @@ async function consumeGeneration() {
   if (!data.allowed) {
     gensUsed = data.used || FREE_GENERATION_LIMIT;
     renderHeaderAccount();
-    if (confirm('You’ve used your ' + FREE_GENERATION_LIMIT + ' free sets. Upgrade to Pro ($3.99/mo or $29.99/yr) for unlimited sets?')) goToCheckout();
+    if (confirm('You’ve used your ' + FREE_GENERATION_LIMIT + ' free sets. Upgrade to Pro ($3.99/mo or $39.99/yr) for unlimited sets?')) goToCheckout();
     return false;
   }
   if (data.used !== null && data.used !== undefined) { gensUsed = data.used; renderHeaderAccount(); }
@@ -873,7 +873,7 @@ function goToCheckout(link = STRIPE_PAYMENT_LINK_MONTHLY) {
   // Show the plan choice and the renewal terms right before the buyer is sent to Stripe.
   const TEXT = {
     monthly: 'Pro is $3.99 per month, plus any sales tax. It renews automatically each month until you cancel. Cancel anytime from Manage Subscription in the header; cancellation takes effect at the end of the billing period.',
-    yearly: 'Pro is $29.99 per year, plus any sales tax. It renews automatically each year until you cancel. Cancel anytime from Manage Subscription in the header; cancellation takes effect at the end of the billing period.'
+    yearly: 'Pro is $39.99 per year, plus any sales tax. It renews automatically each year until you cancel. Cancel anytime from Manage Subscription in the header; cancellation takes effect at the end of the billing period.'
   };
   const radios = document.querySelectorAll('input[name="sgPlan"]');
   const show = plan => {
@@ -951,7 +951,7 @@ $('btnSave').addEventListener('click', async () => {
   const len = (parseInt($('fMin').value)||0)*60 + (parseInt($('fSec').value)||0);
   if (len <= 0) { $('fMin').focus(); return; }
   if (!editingId && !isPro() && songs.length >= FREE_SONG_LIMIT) {
-    if (confirm('Free plan is limited to ' + FREE_SONG_LIMIT + ' songs. Upgrade to Pro ($3.99/mo or $29.99/yr) for unlimited songs?')) goToCheckout();
+    if (confirm('Free plan is limited to ' + FREE_SONG_LIMIT + ' songs. Upgrade to Pro ($3.99/mo or $39.99/yr) for unlimited songs?')) goToCheckout();
     return;
   }
   const song = {
@@ -966,7 +966,7 @@ $('btnSave').addEventListener('click', async () => {
     resetForm(); renderSongs(); renderMoodFilter(); renderSetlist();
   } catch(e) {
     if (String(e.message).includes('FREE_SONG_LIMIT')) {
-      if (confirm('Free plan is limited to ' + FREE_SONG_LIMIT + ' songs. Upgrade to Pro ($3.99/mo or $29.99/yr) for unlimited songs?')) goToCheckout();
+      if (confirm('Free plan is limited to ' + FREE_SONG_LIMIT + ' songs. Upgrade to Pro ($3.99/mo or $39.99/yr) for unlimited songs?')) goToCheckout();
     } else { status('Error saving: ' + e.message); }
   }
 });
@@ -1346,7 +1346,7 @@ $('gArtist').addEventListener('input',()=>{ if(currentUser) localStorage.setItem
 $('btnSaveSet').addEventListener('click', async () => {
   if (!setlist.filter(x=>songById(x.songId)).length) { status('Generate a set first.'); return; }
   if (!isPro()) {
-    if (confirm('Saving sets is a Pro feature ($3.99/mo or $29.99/yr). Upgrade now?')) goToCheckout();
+    if (confirm('Saving sets is a Pro feature ($3.99/mo or $39.99/yr). Upgrade now?')) goToCheckout();
     return;
   }
   const name=prompt('Name this set list:');
@@ -1386,14 +1386,14 @@ async function deleteSavedSet(id) {
 /* ── EXPORT ── */
 $('btnPrint').addEventListener('click',()=>{
   if (!isPro()) {
-    if (confirm('Print/export is a Pro feature ($3.99/mo or $29.99/yr). Upgrade now?')) goToCheckout();
+    if (confirm('Print/export is a Pro feature ($3.99/mo or $39.99/yr). Upgrade now?')) goToCheckout();
     return;
   }
   window.print();
 });
 $('btnWord').addEventListener('click',()=>{
   if (!isPro()) {
-    if (confirm('Word export is a Pro feature ($3.99/mo or $29.99/yr). Upgrade now?')) goToCheckout();
+    if (confirm('Word export is a Pro feature ($3.99/mo or $39.99/yr). Upgrade now?')) goToCheckout();
     return;
   }
   const items=setlist.map(x=>songById(x.songId)).filter(Boolean);
